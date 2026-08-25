@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1280,height=800,initial-scale=1">
-<title>YallaGo Pro — معرض دمشق الدولي 2026</title>
+<title>YallaGo — حياتك أسهل | معرض دمشق الدولي 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
@@ -78,10 +78,39 @@ button,input{font-family:inherit;cursor:none}
 }
 
 /* ---------- brand logo ---------- */
-.logo{font-weight:900;color:#fff;line-height:1;letter-spacing:-1.5px;text-shadow:0 10px 44px rgba(43,143,224,.65)}
-.logo .dot{color:var(--gold);text-shadow:0 6px 26px rgba(255,207,92,.75)}
-.logo-xl{font-size:88px}
-.logo-sm{font-size:30px;letter-spacing:-.6px}
+/* ---------- brand logo (inline SVG, injected by JS) ---------- */
+.logo{display:block;color:#fff;filter:drop-shadow(0 12px 34px rgba(0,0,0,.55))}
+.logo svg{display:block;width:100%;height:auto}
+.logo-xl{width:360px}
+.logo-sm{width:146px}
+
+.slogan{margin-top:6px;font-size:36px;font-weight:800;color:#eaf4ff;letter-spacing:.5px}
+.slogan b{color:var(--gold);font-weight:900}
+.hello{margin-top:12px;font-size:26px;font-weight:800;color:#dceaff;text-shadow:0 6px 24px rgba(0,0,0,.45)}
+
+/* ---------- role / vehicle pickers ---------- */
+.picks{display:flex;gap:28px;margin-top:14px;align-items:flex-start}
+.pick-group{display:flex;flex-direction:column;gap:6px;transition:opacity .25s}
+.pick-group.off{opacity:.32;pointer-events:none}
+.pick-lbl{font-size:15px;font-weight:800;color:#dbeaff}
+.pick-opts{display:flex;gap:10px}
+.pick{
+  display:flex;align-items:center;gap:9px;padding:0 22px;height:54px;border-radius:15px;
+  font-size:20px;font-weight:800;color:#fff;background:rgba(255,255,255,.08);
+  border:2px solid var(--line);transition:transform .14s,background .18s,border-color .18s,box-shadow .18s
+}
+.pick .em{font-size:25px}
+.pick:hover{background:rgba(255,255,255,.16);border-color:rgba(255,207,92,.5)}
+.pick:active{transform:scale(.95)}
+.pick.sel{background:rgba(255,207,92,.2);border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,207,92,.14)}
+
+/* ---------- prize extras ---------- */
+.prize-note{
+  margin-top:10px;padding:9px 22px;border-radius:999px;font-size:17px;font-weight:700;color:#dff0ff;
+  background:rgba(0,91,170,.28);border:1px solid rgba(90,182,255,.4);text-align:center
+}
+.prize-slogan{margin-top:12px;font-size:19px;font-weight:800;color:var(--gold);opacity:.9}
+
 
 .fair-badge{
   margin-top:14px;padding:9px 26px;border-radius:999px;font-size:19px;font-weight:700;color:var(--gold);
@@ -92,9 +121,9 @@ button,input{font-family:inherit;cursor:none}
 .tagline b{color:var(--gold)}
 
 /* ---------- service cards ---------- */
-.svc-row{display:flex;gap:16px;margin-top:26px}
+.svc-row{display:flex;gap:16px;margin-top:18px}
 .svc{
-  width:198px;height:196px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  width:198px;height:178px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
   background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border:1px solid var(--line);border-radius:22px;position:relative;overflow:hidden;color:#fff;
   opacity:0;transform:translateY(38px) scale(.94);
@@ -103,7 +132,7 @@ button,input{font-family:inherit;cursor:none}
 }
 .svc:after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--blue-lite),transparent);opacity:.75}
 .svc:hover{border-color:rgba(255,207,92,.5);box-shadow:0 18px 46px rgba(0,0,0,.42),0 0 0 1px rgba(255,207,92,.25) inset}
-.svc .em{font-size:52px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45));animation:floaty 3.4s ease-in-out infinite}
+.svc .em{font-size:46px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45));animation:floaty 3.4s ease-in-out infinite}
 .svc .nm{font-size:23px;font-weight:800}
 .svc .sb{font-size:15px;font-weight:500;color:var(--muted)}
 @keyframes svcIn{to{opacity:1;transform:none}}
@@ -120,15 +149,15 @@ button,input{font-family:inherit;cursor:none}
 .btn-blue{background:linear-gradient(160deg,#3aa2f0,var(--blue));color:#fff;box-shadow:0 14px 38px rgba(0,91,170,.5)}
 .btn-ghost{background:var(--glass-2);color:#fff;border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .btn-ghost:hover{background:rgba(255,255,255,.17)}
-.cta-main{margin-top:26px;padding:20px 54px;font-size:29px;animation:ctaPulse 2.3s ease-in-out infinite}
+.cta-main{margin-top:20px;padding:17px 46px;font-size:25px;animation:ctaPulse 2.3s ease-in-out infinite}
 @keyframes ctaPulse{0%,100%{box-shadow:0 16px 44px rgba(255,183,60,.34),0 0 0 0 rgba(255,207,92,.42)}55%{box-shadow:0 18px 52px rgba(255,183,60,.46),0 0 0 20px rgba(255,207,92,0)}}
 
 /* ---------- stores + counter ---------- */
-.stores{display:flex;gap:14px;margin-top:20px}
+.stores{display:flex;gap:14px;margin-top:14px}
 .store{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:0;line-height:0;overflow:hidden}
 .store:hover{border-color:rgba(255,207,92,.55)}
 .counter{
-  margin-top:16px;padding:9px 22px;border-radius:999px;font-size:17px;font-weight:700;color:#dbeaff;
+  margin-top:12px;padding:9px 22px;border-radius:999px;font-size:17px;font-weight:700;color:#dbeaff;
   background:rgba(0,0,0,.3);border:1px solid var(--line)
 }
 .counter b{color:var(--gold);font-size:21px}
@@ -192,9 +221,9 @@ button,input{font-family:inherit;cursor:none}
   background:linear-gradient(180deg,rgba(0,91,170,.24),rgba(7,23,42,.6));border:1px solid var(--line)
 }
 .faller{position:absolute;left:0;top:0;font-size:44px;will-change:transform;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
-.basket{position:absolute;left:0;bottom:4px;font-size:62px;will-change:transform;filter:drop-shadow(0 8px 16px rgba(0,0,0,.55))}
+.basket{position:absolute;left:0;bottom:4px;font-size:74px;will-change:transform;filter:drop-shadow(0 8px 16px rgba(0,0,0,.55))}
 .taptarget{
-  position:absolute;width:104px;height:104px;border-radius:50%;border:0;
+  position:absolute;width:120px;height:120px;border-radius:50%;border:0;
   background:radial-gradient(circle at 34% 30%,#fff6d6,var(--gold) 46%,var(--gold-deep));
   box-shadow:0 0 0 8px rgba(255,207,92,.18),0 14px 34px rgba(0,0,0,.45);
   font-size:38px;display:flex;align-items:center;justify-content:center;
@@ -284,15 +313,15 @@ button,input{font-family:inherit;cursor:none}
 .prize-actions .btn{padding:15px 34px;font-size:21px}
 
 /* ---------- welcome / registration ---------- */
-.wel-wrap{margin-top:52px;padding:24px 34px;display:flex;flex-direction:column;align-items:center;width:1000px}
-.wel-title{font-size:41px;font-weight:900;text-shadow:0 8px 30px rgba(0,0,0,.45)}
+.wel-wrap{margin-top:62px;padding:20px 34px;display:flex;flex-direction:column;align-items:center;width:1000px}
+.wel-title{font-size:34px;font-weight:900;text-shadow:0 8px 30px rgba(0,0,0,.45)}
 .wel-title span{color:var(--gold)}
 .wel-sub{font-size:18px;color:var(--muted);font-weight:600;margin-top:6px;text-align:center}
 .wel-fields{display:flex;gap:18px;margin-top:18px}
 .field{width:420px}
 .field label{display:block;font-size:16px;font-weight:800;color:#dbeaff;margin-bottom:6px}
 .field .box{
-  width:100%;height:62px;border-radius:16px;background:rgba(0,0,0,.36);
+  width:100%;height:56px;border-radius:16px;background:rgba(0,0,0,.36);
   border:2px solid var(--line);display:flex;align-items:center;padding:0 18px;gap:8px;
   transition:border-color .2s,box-shadow .2s
 }
@@ -311,7 +340,7 @@ button,input{font-family:inherit;cursor:none}
 .kb-rows{display:flex;flex-direction:column;gap:8px;align-items:center}
 .kb-row{display:flex;gap:8px}
 .key{
-  min-width:62px;height:52px;padding:0 12px;border-radius:13px;font-size:23px;font-weight:800;
+  min-width:62px;height:46px;padding:0 12px;border-radius:12px;font-size:22px;font-weight:800;
   background:rgba(255,255,255,.1);color:#fff;border:1px solid var(--line);
   transition:transform .1s,background .15s,border-color .15s
 }
@@ -321,10 +350,10 @@ button,input{font-family:inherit;cursor:none}
 .key.del{background:rgba(255,107,107,.2);border-color:rgba(255,107,107,.42)}
 .key.mode{background:rgba(0,91,170,.5);border-color:rgba(90,182,255,.5);font-size:19px;min-width:96px}
 .key.go{background:linear-gradient(160deg,#ffe9a8,var(--gold) 45%,var(--gold-deep));color:#3a2600;min-width:120px}
-.kb.num .key{min-width:104px;height:60px;font-size:29px}
+.kb.num .key{min-width:100px;height:50px;font-size:26px}
 .kb.num .key.mode{min-width:124px;font-size:19px}
 
-.wel-go{margin-top:14px;padding:16px 52px;font-size:26px}
+.wel-go{margin-top:12px;padding:14px 48px;font-size:25px}
 .wel-go.off{filter:grayscale(.65) brightness(.85);box-shadow:none}
 .wel-note{margin-top:10px;font-size:15px;font-weight:600;color:var(--muted)}
 .wel-note b{color:#dbeaff}
@@ -385,21 +414,22 @@ button,input{font-family:inherit;cursor:none}
 
 <div id="stageWrap"><div id="stage">
 
-<!-- ================= HOME / ATTRACT ================= -->
+<!-- ================= HOME = الواجهة الترحيبية ================= -->
 <section class="screen active" id="scr-home">
-  <div class="logo logo-xl" style="margin-top:8px">YallaGo<span class="dot"> Pro</span></div>
+  <div class="logo logo-xl" data-logo style="margin-top:6px"></div>
+  <div class="slogan">حياتك <b>أسهل</b></div>
   <div class="fair-badge">معرض دمشق الدولي 2026</div>
-  <div class="tagline">أسرع تطبيق توصيل <b>بسوريا</b> 🚀</div>
+  <div class="hello">أهلين وسهلين! 👋 تعا العب واربح كود خصم 🎁</div>
 
   <div class="svc-row">
-    <div class="svc" style="animation-delay:.10s"><div class="em">🍕</div><div class="nm">يلا فود</div><div class="sb">توصيل طعام</div></div>
-    <div class="svc" style="animation-delay:.22s"><div class="em">🛒</div><div class="nm">يلا ماركت</div><div class="sb">تسوق يومي</div></div>
-    <div class="svc" style="animation-delay:.34s"><div class="em">📦</div><div class="nm">يلا توصيل</div><div class="sb">شحن طرود</div></div>
-    <div class="svc" style="animation-delay:.46s"><div class="em">🏍️</div><div class="nm">يلا سفير</div><div class="sb">كن سفيراً</div></div>
-    <div class="svc" style="animation-delay:.58s"><div class="em">🏪</div><div class="nm">يلا تاجر</div><div class="sb">انضم كتاجر</div></div>
+    <div class="svc" style="animation-delay:.10s"><div class="em">🍕</div><div class="nm">يلا فود</div><div class="sb">أكل لعندك</div></div>
+    <div class="svc" style="animation-delay:.22s"><div class="em">🛒</div><div class="nm">يلا ماركت</div><div class="sb">غراض البيت</div></div>
+    <div class="svc" style="animation-delay:.34s"><div class="em">📦</div><div class="nm">يلا توصيل</div><div class="sb">طرودك لعنوانها</div></div>
+    <div class="svc" style="animation-delay:.46s"><div class="em">🏍️</div><div class="nm">يلا سفير</div><div class="sb">اشتغل معنا</div></div>
+    <div class="svc" style="animation-delay:.58s"><div class="em">🏪</div><div class="nm">يلا تاجر</div><div class="sb">سجّل متجرك</div></div>
   </div>
 
-  <button class="btn btn-gold cta-main" id="btnPlay" type="button">🎮 العب واربح كود خصم!</button>
+  <button class="btn btn-gold cta-main" id="btnPlay" type="button">🎮 يلا نبلّش واربح كود خصم!</button>
 
   <div class="stores">
     <button class="store" id="btnPlayStore" type="button" aria-label="Google Play">
@@ -426,56 +456,73 @@ button,input{font-family:inherit;cursor:none}
     </button>
   </div>
 
-  <div class="counter">أكواد الخصم المتبقية اليوم: <b id="codesLeftHome">500</b> / 500</div>
+  <div class="counter">أكواد الخصم يلي ضلّت اليوم: <b id="codesLeftHome">500</b> / 500</div>
   <div class="cooldown-note" id="cooldownNote"></div>
 </section>
 
-<!-- ================= WELCOME / REGISTRATION ================= -->
+<!-- ================= REGISTRATION = التسجيل ================= -->
 <section class="screen" id="scr-welcome">
   <div class="topbar">
-    <div class="logo logo-sm">YallaGo<span class="dot"> Pro</span></div>
+    <div class="logo logo-sm" data-logo></div>
     <button class="btn btn-ghost btn-back" data-nav="home" type="button">⬅ الرئيسية</button>
   </div>
   <div class="wel-wrap glass">
-    <div class="wel-title">أهلين وسهلين بـ <span>يلاغو برو</span>! 👋</div>
-    <div class="wel-sub">سجّل اسمك ورقم موبايلك، وبعدين اختار التحدي واربح كود خصم 🎁</div>
+    <div class="wel-title">خلّينا نتعرّف عليك 👋</div>
+    <div class="wel-sub">اكتب اسمك ورقمك، وقلنا إنت زبون ولا سفير — وبعدها اختار اللعبة 🎮</div>
 
     <div class="wel-fields">
       <div class="field" id="fldName" data-field="name">
-        <label>👤 الاسم</label>
+        <label>👤 شو اسمك؟</label>
         <div class="box"><span class="val ph" id="valName">اكتب اسمك هون</span><span class="caret"></span></div>
         <div class="err" id="errName"></div>
       </div>
       <div class="field tel" id="fldTel" data-field="tel">
-        <label>📱 رقم الموبايل</label>
+        <label>📱 رقم موبايلك</label>
         <div class="box"><span class="val ph" id="valTel">09XXXXXXXX</span><span class="caret"></span></div>
         <div class="err" id="errTel"></div>
+      </div>
+    </div>
+
+    <div class="picks">
+      <div class="pick-group" id="roleGroup">
+        <div class="pick-lbl">إنت مين؟</div>
+        <div class="pick-opts">
+          <button class="pick" data-role="customer" type="button"><span class="em">🛍️</span><span class="tx">زبون</span></button>
+          <button class="pick" data-role="ambassador" type="button"><span class="em">🏍️</span><span class="tx">سفير</span></button>
+        </div>
+      </div>
+      <div class="pick-group off" id="vehGroup">
+        <div class="pick-lbl">شو معك؟</div>
+        <div class="pick-opts">
+          <button class="pick" data-veh="car" type="button"><span class="em">🚗</span><span class="tx">سيارة</span></button>
+          <button class="pick" data-veh="bike" type="button"><span class="em">🏍️</span><span class="tx">دراجة</span></button>
+        </div>
       </div>
     </div>
 
     <div class="kb" id="kbWrap"><div class="kb-rows" id="kbRows"></div></div>
 
     <button class="btn btn-gold wel-go off" id="btnStart" type="button">يلا نبلّش! 🎮</button>
-    <div class="wel-note">🔒 معلوماتك تُستخدم لإرسال كود الخصم وعروض يلاغو برو فقط — عدد اللاعبين اليوم: <b id="playersCount">0</b></div>
+    <div class="wel-note">🔒 معلوماتك بتنستعمل بس لنبعتلك كود الخصم وعروض يلاغو — عدد اللاعبين اليوم: <b id="playersCount">0</b></div>
   </div>
 </section>
 
 <!-- ================= GAME SELECTION ================= -->
 <section class="screen" id="scr-games">
   <div class="topbar">
-    <div class="logo logo-sm">YallaGo<span class="dot"> Pro</span></div>
+    <div class="logo logo-sm" data-logo></div>
     <button class="btn btn-ghost btn-back" data-nav="home" type="button">⬅ الرئيسية</button>
   </div>
   <div class="sec-title" id="gamesTitle">اختار لعبتك 🎯</div>
-  <div class="sec-sub">كل لعبة بتربحك كود خصم من يلاغو برو</div>
+  <div class="sec-sub">كل لعبة بتربحك كود خصم — وكلها سهلة ومنيحة للصغار 🧸</div>
   <div class="player-pill" id="playerPill">👤 <b id="pillName">—</b> <span class="tel" id="pillTel">—</span><button id="btnSwitchPlayer" type="button">🔄 لاعب جديد</button></div>
   <div class="gsel">
-    <button class="gcard" data-game="wheel"  style="animation-delay:.05s" type="button"><div class="em">🎡</div><div class="nm">عجلة الحظ</div><div class="sb">دوّر واربح</div></button>
+    <button class="gcard" data-game="wheel"  style="animation-delay:.05s" type="button"><div class="em">🎡</div><div class="nm">عجلة الحظ</div><div class="sb">كل الخانات تربح</div></button>
     <button class="gcard" data-game="catch"  style="animation-delay:.12s" type="button"><div class="em">🍕</div><div class="nm">سفير الالتقاط</div><div class="sb">30 ثانية</div></button>
-    <button class="gcard" data-game="quiz"   style="animation-delay:.19s" type="button"><div class="em">❓</div><div class="nm">كويز يلاغو</div><div class="sb">10 أسئلة</div></button>
-    <button class="gcard" data-game="memory" style="animation-delay:.26s" type="button"><div class="em">🃏</div><div class="nm">ميموري ماتش</div><div class="sb">8 أزواج</div></button>
-    <button class="gcard" data-game="tap"    style="animation-delay:.33s" type="button"><div class="em">👆</div><div class="nm">تاب تاب</div><div class="sb">15 ثانية</div></button>
-    <button class="gcard" data-game="maze"   style="animation-delay:.40s" type="button"><div class="em">🏁</div><div class="nm">المتاهة</div><div class="sb">وصول للخط</div></button>
+    <button class="gcard" data-game="quiz"   style="animation-delay:.19s" type="button"><div class="em">❓</div><div class="nm">كويز يلاغو</div><div class="sb">5 أسئلة سهلة</div></button>
+    <button class="gcard" data-game="memory" style="animation-delay:.26s" type="button"><div class="em">🃏</div><div class="nm">ميموري ماتش</div><div class="sb">6 أزواج</div></button>
+    <button class="gcard" data-game="tap"    style="animation-delay:.33s" type="button"><div class="em">👆</div><div class="nm">تاب تاب</div><div class="sb">20 ثانية</div></button>
+    <button class="gcard" data-game="maze"   style="animation-delay:.40s" type="button"><div class="em">🏁</div><div class="nm">المتاهة</div><div class="sb">وصّل للعلم</div></button>
     <button class="gcard" data-game="price"  style="animation-delay:.47s" type="button"><div class="em">💰</div><div class="nm">خمّن السعر</div><div class="sb">5 جولات</div></button>
   </div>
   <div class="cooldown-note" id="cooldownNote2"></div>
@@ -484,34 +531,34 @@ button,input{font-family:inherit;cursor:none}
 <!-- ================= GAME 1 : WHEEL ================= -->
 <section class="screen" id="scr-wheel">
   <div class="topbar">
-    <div class="logo logo-sm">YallaGo<span class="dot"> Pro</span></div>
+    <div class="logo logo-sm" data-logo></div>
     <button class="btn btn-ghost btn-back" data-nav="games" type="button">⬅ رجوع</button>
   </div>
   <div class="panel glass">
     <div class="gtitle">عجلة الحظ 🎡</div>
-    <div class="ghint">دوّر العجلة وشوف شو نصيبك اليوم</div>
+    <div class="ghint">دوّر العجلة وشوف شو طلعلك — ما في خانة خسرانة 🎁</div>
     <div class="wheel-holder">
       <div class="wheel-pin"></div>
       <canvas id="wheelCv" width="440" height="440"></canvas>
       <div class="wheel-hub">🚀</div>
     </div>
-    <button class="btn btn-gold" id="btnSpin" style="margin-top:16px;padding:16px 46px;font-size:24px" type="button">دوّر العجلة!</button>
+    <button class="btn btn-gold" id="btnSpin" style="margin-top:16px;padding:16px 46px;font-size:24px" type="button">دوّر! 🎡</button>
   </div>
 </section>
 
 <!-- ================= GAME 2 : CATCH ================= -->
 <section class="screen" id="scr-catch">
   <div class="topbar">
-    <div class="logo logo-sm">YallaGo<span class="dot"> Pro</span></div>
+    <div class="logo logo-sm" data-logo></div>
     <button class="btn btn-ghost btn-back" data-nav="games" type="button">⬅ رجوع</button>
   </div>
   <div class="panel glass" style="margin-top:64px">
     <div class="gtitle">سفير الالتقاط 🍕</div>
-    <div class="ghint">حرّك السلة يمين وشمال والقط الأكل قبل ما يوقع</div>
+    <div class="ghint">حرّك السلّة يمين وشمال والقط الأكل قبل ما يوقع 🍕</div>
     <div class="hud">
       <div class="pill">النقاط: <b id="catchScore">0</b></div>
       <div class="pill">الوقت: <b id="catchTime">30</b></div>
-      <div class="pill">فايت: <b id="catchMiss">0</b></div>
+      <div class="pill">فوّت: <b id="catchMiss">0</b></div>
     </div>
     <div class="arena" id="catchArena"><div class="basket" id="basket">🧺</div></div>
   </div>
@@ -520,19 +567,19 @@ button,input{font-family:inherit;cursor:none}
 <!-- ================= GAME 3 : QUIZ ================= -->
 <section class="screen" id="scr-quiz">
   <div class="topbar">
-    <div class="logo logo-sm">YallaGo<span class="dot"> Pro</span></div>
+    <div class="logo logo-sm" data-logo></div>
     <button class="btn btn-ghost btn-back" data-nav="games" type="button">⬅ رجوع</button>
   </div>
   <div class="panel" style="margin-top:64px">
     <div class="gtitle">كويز يلاغو ❓</div>
     <div class="hud">
-      <div class="pill">السؤال: <b id="quizIdx">1</b>/10</div>
+      <div class="pill">السؤال: <b id="quizIdx">1</b>/5</div>
       <div class="pill">صح: <b id="quizScore">0</b></div>
-      <div class="pill" id="quizTimePill">الوقت: <b id="quizTime">15</b></div>
+      <div class="pill" id="quizTimePill">الوقت: <b id="quizTime">20</b></div>
     </div>
     <div class="qbar"><i id="quizBar"></i></div>
     <div class="qbox glass">
-      <div class="qnum" id="quizTag">سؤال 1 من 10</div>
+      <div class="qnum" id="quizTag">سؤال 1 من 5</div>
       <div class="qtext" id="quizQ">...</div>
       <div class="qchoices" id="quizChoices"></div>
     </div>
@@ -542,14 +589,14 @@ button,input{font-family:inherit;cursor:none}
 <!-- ================= GAME 4 : MEMORY ================= -->
 <section class="screen" id="scr-memory">
   <div class="topbar">
-    <div class="logo logo-sm">YallaGo<span class="dot"> Pro</span></div>
+    <div class="logo logo-sm" data-logo></div>
     <button class="btn btn-ghost btn-back" data-nav="games" type="button">⬅ رجوع</button>
   </div>
   <div class="panel glass" style="margin-top:56px">
     <div class="gtitle">ميموري ماتش 🃏</div>
-    <div class="ghint">اقلب الكرتين ولاقي الأزواج المتشابهة</div>
+    <div class="ghint">اقلب كرتين ولقّي التوأم 🃏</div>
     <div class="hud">
-      <div class="pill">أزواج: <b id="memPairs">0</b>/8</div>
+      <div class="pill">أزواج: <b id="memPairs">0</b>/6</div>
       <div class="pill">حركات: <b id="memMoves">0</b></div>
       <div class="pill">الوقت: <b id="memTime">0</b></div>
     </div>
@@ -560,15 +607,15 @@ button,input{font-family:inherit;cursor:none}
 <!-- ================= GAME 5 : TAP TAP ================= -->
 <section class="screen" id="scr-tap">
   <div class="topbar">
-    <div class="logo logo-sm">YallaGo<span class="dot"> Pro</span></div>
+    <div class="logo logo-sm" data-logo></div>
     <button class="btn btn-ghost btn-back" data-nav="games" type="button">⬅ رجوع</button>
   </div>
   <div class="panel glass" style="margin-top:64px">
     <div class="gtitle">تاب تاب 👆</div>
-    <div class="ghint">دوس على الدواير الذهبية بأسرع ما فيك — 15 ثانية بس!</div>
+    <div class="ghint">دوس عالدواير الذهبية بأسرع ما فيك — عندك 20 ثانية!</div>
     <div class="hud">
       <div class="pill">النقاط: <b id="tapScore">0</b></div>
-      <div class="pill">الوقت: <b id="tapTime">15</b></div>
+      <div class="pill">الوقت: <b id="tapTime">20</b></div>
       <div class="pill">أفضل سلسلة: <b id="tapStreak">0</b></div>
     </div>
     <div class="arena" id="tapArena"></div>
@@ -578,12 +625,12 @@ button,input{font-family:inherit;cursor:none}
 <!-- ================= GAME 6 : MAZE ================= -->
 <section class="screen" id="scr-maze">
   <div class="topbar">
-    <div class="logo logo-sm">YallaGo<span class="dot"> Pro</span></div>
+    <div class="logo logo-sm" data-logo></div>
     <button class="btn btn-ghost btn-back" data-nav="games" type="button">⬅ رجوع</button>
   </div>
   <div class="panel glass" style="margin-top:58px">
     <div class="gtitle">المتاهة 🏁</div>
-    <div class="ghint">وصّل السفير 🏍️ للعلم 🏁 — بالأسهم أو بالسحب على الشاشة</div>
+    <div class="ghint">وصّل السفير 🏍️ للعلم 🏁 — بالأسهم أو بالسحب عالشاشة</div>
     <div class="maze-row">
       <canvas id="mazeCv" width="500" height="500"></canvas>
       <div>
@@ -604,7 +651,7 @@ button,input{font-family:inherit;cursor:none}
 <!-- ================= GAME 7 : PRICE GUESS ================= -->
 <section class="screen" id="scr-price">
   <div class="topbar">
-    <div class="logo logo-sm">YallaGo<span class="dot"> Pro</span></div>
+    <div class="logo logo-sm" data-logo></div>
     <button class="btn btn-ghost btn-back" data-nav="games" type="button">⬅ رجوع</button>
   </div>
   <div class="panel" style="margin-top:64px">
@@ -625,12 +672,13 @@ button,input{font-family:inherit;cursor:none}
 <!-- ================= PRIZE ================= -->
 <section class="screen" id="scr-prize">
   <div class="topbar">
-    <div class="logo logo-sm">YallaGo<span class="dot"> Pro</span></div>
+    <div class="logo logo-sm" data-logo></div>
     <button class="btn btn-ghost btn-back" data-nav="home" type="button">⬅ الرئيسية</button>
   </div>
   <div class="prize-wrap glass">
     <div class="prize-title" id="prizeTitle">🎉 مبروووك!</div>
-    <div class="prize-sub" id="prizeSub">ربحت كود خصم من يلاغو برو</div>
+    <div class="prize-sub" id="prizeSub">ربحت كود خصم من يلاغو 🎁</div>
+    <div class="prize-note" id="prizeNote"></div>
     <div class="prize-mid">
       <div class="code-box">
         <div class="lbl">كود الخصم</div>
@@ -648,6 +696,7 @@ button,input{font-family:inherit;cursor:none}
       <button class="btn btn-ghost" id="btnNewPlayer" type="button">👤 لاعب جديد</button>
       <button class="btn btn-ghost" data-nav="home" type="button">🏠 الرئيسية</button>
     </div>
+    <div class="prize-slogan">يلاغو — حياتك أسهل ✨</div>
     <div class="cooldown-note" id="cooldownNote3"></div>
   </div>
 </section>
@@ -906,12 +955,12 @@ window.addEventListener('keydown', function(){ markActivity(); });
    ========================================================= */
 var toastLayer = $('toasts');
 var MSG = {
-  win:     ['🎉 مبروووك!','🏆 بطل!','⭐ يا نجم!'],
-  correct: ['✅ صح!','👏 برافو!','💯 تمام!'],
-  tap:     ['👆 يلا!','⚡ هيدا!','🔥 ولّع!'],
+  win:     ['🎉 مبروووك!','🏆 عفارم عليك!','⭐ يا سلام عليك!'],
+  correct: ['✅ صح!','👏 عفارم!','💯 تمام التمام!'],
+  tap:     ['👆 يلا لك!','⚡ هيك!','🔥 ولّع!'],
   catch:   ['🍕 يمّي!','👋 لقطها!','💰 +10!'],
   memory:  ['🃏 طابقت!','🎯 جوز!','✨ كشفها!'],
-  wrong:   ['😅 ولا يهمك!','🙃 جرب كمان!','💪 لاحقها!']
+  wrong:   ['😅 ولا يهمك!','🙃 جرّب كمان مرة!','💪 لاحقها!']
 };
 function neama(text, kind, topPx, leftPct){
   var el = document.createElement('div');
@@ -1118,14 +1167,14 @@ function cooldownLeft(){
 }
 function paintCooldown(){
   var left = cooldownLeft();
-  var txt = left > 0 ? ('⏳ استنى ' + Math.ceil(left/1000) + ' ثانية قبل اللعبة الجاية') : '';
+  var txt = left > 0 ? ('⏳ استنى ' + Math.ceil(left/1000) + ' ثانية وبتلعب كمان مرة') : '';
   var ids = ['cooldownNote','cooldownNote2','cooldownNote3'], i, el;
   for(i=0;i<ids.length;i++){ el = $(ids[i]); if(el){ el.textContent = txt; } }
 }
 
 function openGame(key){
   if(!player){
-    neama('📝 سجّل اسمك ورقمك أول', 'zip', 200, 50);
+    neama('لك سجّل اسمك ورقمك أول 📝', 'zip', 200, 50);
     gotoWelcome(true);
     return;
   }
@@ -1183,11 +1232,11 @@ on($('btnAgain'), 'click', function(ev){
 });
 on($('btnPlayStore'), 'click', function(ev){
   ev.stopPropagation();
-  neama('📲 حمّل يلاغو برو من Google Play', 'bounce', 210, 50);
+  neama('📲 حمّل يلاغو من Google Play', 'bounce', 210, 50);
 });
 on($('btnAppStore'), 'click', function(ev){
   ev.stopPropagation();
-  neama('📲 حمّل يلاغو برو من App Store', 'bounce', 210, 50);
+  neama('📲 حمّل يلاغو من App Store', 'bounce', 210, 50);
 });
 
 /* housekeeping tick: idle reset + cooldown label */
@@ -1270,8 +1319,16 @@ function awardPrize(prizeText, subText, titleText){
   var fromGame = current;
   $('prizeCode').textContent = code;
   $('prizeWhat').textContent = prizeText;
-  $('prizeSub').textContent = subText ? subText : 'ربحت كود خصم من يلاغو برو';
+  $('prizeSub').textContent = subText ? subText : 'ربحت كود خصم من يلاغو 🎁';
   $('prizeTitle').textContent = titleText ? titleText : ('🎉 مبروووك' + (player ? ' ' + firstName() : '') + '!');
+  var pn = $('prizeNote');
+  if(pn){
+    if(player && player.role === 'ambassador'){
+      pn.textContent = '🏍️ سجّلناك كسفير ' + (player.veh === 'car' ? 'مع سيارة 🚗' : 'مع دراجة 🏍️') + ' — رح نتواصل معك على ' + player.tel;
+    } else {
+      pn.textContent = '🛍️ الكود صالح على أول طلبية من تطبيق يلاغو';
+    }
+  }
   drawQR(code);
   if(codesLeft > 0){ codesLeft--; }
   try{ window.localStorage.setItem('yg_codes_left', String(codesLeft)); }catch(e){}
@@ -1296,7 +1353,7 @@ on($('btnSms'), 'click', function(ev){
     audio.bad();
     return;
   }
-  neama('✅ تم إرسال الكود على ' + v, 'bounce', 200, 50);
+  neama('تم! بعتنالك الكود على ' + v, 'bounce', 200, 50);
   audio.good();
   addSparks(FW*0.5, FH*0.6, 30);
   $('smsInput').value = '';
@@ -1306,14 +1363,14 @@ on($('btnSms'), 'click', function(ev){
    GAME 1 — WHEEL OF FORTUNE (عجلة الحظ)
    ========================================================= */
 var WHEEL_SEGS = [
-  { t:'خصم 10%',    c:'#005baa', prize:'خصم 10% على أول طلب' },
-  { t:'حظ أوفر',    c:'#0c2340', prize:'' },
-  { t:'خصم 20%',    c:'#005baa', prize:'خصم 20% على أول طلب' },
-  { t:'توصيل مجاني',c:'#f0a92b', prize:'توصيل مجاني لأول 3 طلبات' },
-  { t:'خصم 15%',    c:'#005baa', prize:'خصم 15% على أول طلب' },
-  { t:'هدية 🎁',    c:'#0c2340', prize:'هدية من بوث يلاغو برو 🎁' },
-  { t:'خصم 25%',    c:'#0f6ec2', prize:'خصم 25% على أول طلب' },
-  { t:'خصم 30%',    c:'#ffcf5c', prize:'خصم 30% على أول طلب 🔥' }
+  { t:'خصم 10%',    c:'#005baa', prize:'خصم 10% على أول طلبية' },
+  { t:'توصيل مجاني',c:'#0c2340', prize:'توصيل مجاني لأول 3 طلبيات' },
+  { t:'خصم 20%',    c:'#005baa', prize:'خصم 20% على أول طلبية' },
+  { t:'هدية 🎁',    c:'#f0a92b', prize:'هدية من بوث يلاغو 🎁' },
+  { t:'خصم 15%',    c:'#005baa', prize:'خصم 15% على أول طلبية' },
+  { t:'خصم 50%',    c:'#0c2340', prize:'خصم 50% على أول طلبية 🔥' },
+  { t:'خصم 25%',    c:'#0f6ec2', prize:'خصم 25% على أول طلبية' },
+  { t:'خصم 30%',    c:'#ffcf5c', prize:'خصم 30% على أول طلبية' }
 ];
 var wheelAngle = 0, wheelSpinning = false, wheelRaf = 0, wheelFreeSpin = false;
 
@@ -1406,7 +1463,7 @@ on($('btnSpin'), 'click', function(ev){
     var res = wheelResult();
     if(res.prize === ''){
       $('btnSpin').textContent = 'دوّر كمان مرة! 🔄';
-      neama('😅 حظ أوفر — دوّر كمان مرة', 'zip', 210, 50);
+      neama('😅 دوّر كمان مرة!', 'zip', 210, 50);
       audio.bad();
       return;
     }
@@ -1438,18 +1495,18 @@ function startCatch(){
   $('catchScore').textContent = '0';
   $('catchMiss').textContent = '0';
   $('catchTime').textContent = '30';
-  basket.style.transform = 'translateX(' + (catchState.bx - 34) + 'px)';
+  basket.style.transform = 'translateX(' + (catchState.bx - 37) + 'px)';
 
   function pointerToArena(clientX){
     var r = arena.getBoundingClientRect();
     var ratio = (clientX - r.left) / r.width;
-    return clamp(ratio * CATCH_W, 34, CATCH_W - 34);
+    return clamp(ratio * CATCH_W, 37, CATCH_W - 37);
   }
   function onMove(ev){
     if(!catchState || catchState.over){ return; }
     var cx = ev.touches && ev.touches.length ? ev.touches[0].clientX : ev.clientX;
     catchState.bx = pointerToArena(cx);
-    basket.style.transform = 'translateX(' + (catchState.bx - 34) + 'px)';
+    basket.style.transform = 'translateX(' + (catchState.bx - 37) + 'px)';
   }
   arena.addEventListener('mousemove', onMove);
   arena.addEventListener('touchmove', onMove, {passive:true});
@@ -1458,7 +1515,7 @@ function startCatch(){
     var el = document.createElement('div');
     el.className = 'faller';
     el.textContent = pick(CATCH_ITEMS);
-    var it = { el:el, x:rnd(30, CATCH_W-70), y:-50, vy: rnd(2.4,3.6) + (30 - catchState.time)*0.085, rot:rnd(-18,18) };
+    var it = { el:el, x:rnd(30, CATCH_W-70), y:-50, vy: rnd(1.7,2.5) + (30 - catchState.time)*0.045, rot:rnd(-18,18) };
     el.style.transform = 'translate(' + it.x + 'px,' + it.y + 'px)';
     arena.appendChild(el);
     catchState.items.push(it);
@@ -1472,8 +1529,8 @@ function startCatch(){
     catchState.last = now;
 
     catchState.spawnAcc += dt;
-    var gap = 780 - (30 - catchState.time)*15;
-    if(gap < 300){ gap = 300; }
+    var gap = 900 - (30 - catchState.time)*10;
+    if(gap < 480){ gap = 480; }
     if(catchState.spawnAcc > gap){ catchState.spawnAcc = 0; spawn(); }
 
     var i, it, hitY = CATCH_H - 76;
@@ -1481,7 +1538,7 @@ function startCatch(){
       it = catchState.items[i];
       it.y += it.vy * (dt/16.67);
       it.el.style.transform = 'translate(' + it.x + 'px,' + it.y + 'px) rotate(' + (it.rot + it.y*0.12) + 'deg)';
-      if(it.y > hitY && Math.abs((it.x+22) - catchState.bx) < 56){
+      if(it.y > hitY && Math.abs((it.x+22) - catchState.bx) < 78){
         catchState.score += 10;
         $('catchScore').textContent = String(catchState.score);
         var r = it.el.getBoundingClientRect();
@@ -1527,7 +1584,7 @@ function startCatch(){
     cleanup();
     catchState = null;
     stopActive = null;
-    var prize = sc >= 200 ? 'خصم 30% على أول طلب 🔥' : (sc >= 120 ? 'خصم 20% على أول طلب' : (sc >= 60 ? 'خصم 15% على أول طلب' : 'خصم 10% على أول طلب'));
+    var prize = sc >= 160 ? 'خصم 30% على أول طلبية' : (sc >= 90 ? 'خصم 25% على أول طلبية' : (sc >= 40 ? 'خصم 20% على أول طلبية' : 'خصم 15% على أول طلبية'));
     awardPrize(prize, 'جمعت ' + sc + ' نقطة بسفير الالتقاط 🍕');
   }
   stopActive = function(){ cleanup(); catchState = null; };
@@ -1536,22 +1593,21 @@ function startCatch(){
 /* =========================================================
    GAME 3 — QUIZ (كويز يلاغو)
    ========================================================= */
+var QUIZ_N = 5;                 /* أسئلة سهلة وخفيفة تنفع للصغار كمان */
 var QUIZ = [
-  { q:'شو أسرع تطبيق توصيل بسوريا؟', a:['يلاغو برو','تطبيق تاني','ما بعرف','بالتلفون'], c:0 },
-  { q:'كم خدمة أساسية يقدّم يلاغو برو؟', a:['3 خدمات','5 خدمات','خدمة وحدة','7 خدمات'], c:1 },
-  { q:'شو اسم خدمة توصيل الطعام بيلاغو؟', a:['يلا ماركت','يلا توصيل','يلا فود','يلا تاجر'], c:2 },
-  { q:'شو اسم خدمة التسوق اليومي؟', a:['يلا ماركت','يلا سفير','يلا فود','يلا كافيه'], c:0 },
-  { q:'شو اسم خدمة شحن الطرود؟', a:['يلا فود','يلا توصيل','يلا ماركت','يلا بوست'], c:1 },
-  { q:'مين هو "يلا سفير"؟', a:['تاجر شريك','مطعم','السائق/الموصّل','زبون'], c:2 },
-  { q:'شو اسم برنامج المتاجر الشريكة؟', a:['يلا تاجر','يلا ماركت','يلا فود','يلا شريك'], c:0 },
-  { q:'وين بوث يلاغو برو هلق؟', a:['بحلب','معرض دمشق الدولي','بالمطار','بالجامعة'], c:1 },
-  { q:'أي سنة معرض دمشق الدولي هاد؟', a:['2024','2025','2026','2027'], c:2 },
-  { q:'كيف تتابع طلبك بيلاغو برو؟', a:['بالبريد','تتبع مباشر على الخريطة','ما فيه تتبع','بالفاكس'], c:1 }
+  { q:'شو شعار يلاغو؟', a:['حياتك أسهل','نم هنيّ','بكرا أحلى','عالطريق'], c:0 },
+  { q:'شو لون اللوغو تبع يلاغو؟', a:['أخضر','أزرق','وردي','بنفسجي'], c:1 },
+  { q:'إذا بدك بيتزا 🍕 شو تفتح؟', a:['يلا ماركت','يلا توصيل','يلا فود','يلا تاجر'], c:2 },
+  { q:'مين يلي يجيبلك الطلبية عالباب؟', a:['السفير 🏍️','الجيران','البوستة','التاجر'], c:0 },
+  { q:'بدك خضرة ومونة، وين تطلب؟', a:['يلا فود','يلا ماركت','يلا توصيل','يلا سفير'], c:1 },
+  { q:'الطرد الصغير مين يوصّلو؟', a:['يلا فود','يلا ماركت','يلا توصيل','يلا تاجر'], c:2 },
+  { q:'وين عنا البوث هلق؟', a:['بحلب','معرض دمشق الدولي','بالمطار','بالمدرسة'], c:1 },
+  { q:'كيف تتابع طلبيتك؟', a:['عالخريطة مباشرة','بالبريد','ما في تتبع','بالفاكس'], c:0 }
 ];
 var quizState = null;
 
 function startQuiz(){
-  quizState = { i:0, score:0, t:15, timer:0, locked:false, order:shuffle(QUIZ.slice(0)) };
+  quizState = { i:0, score:0, t:20, timer:0, locked:false, order:shuffle(QUIZ.slice(0)) };
   $('quizScore').textContent = '0';
   renderQuestion();
   stopActive = function(){
@@ -1564,7 +1620,7 @@ function renderQuestion(){
   if(!quizState){ return; }
   var item = quizState.order[quizState.i];
   $('quizIdx').textContent = String(quizState.i + 1);
-  $('quizTag').textContent = 'سؤال ' + (quizState.i+1) + ' من 10';
+  $('quizTag').textContent = 'سؤال ' + (quizState.i+1) + ' من ' + QUIZ_N;
   $('quizQ').textContent = item.q;
   var box = $('quizChoices');
   box.innerHTML = '';
@@ -1583,8 +1639,8 @@ function renderQuestion(){
     })(idxs[k]);
   }
   quizState.locked = false;
-  quizState.t = 15;
-  $('quizTime').textContent = '15';
+  quizState.t = 20;
+  $('quizTime').textContent = '20';
   $('quizTimePill').classList.remove('warn');
   $('quizBar').style.transition = 'none';
   $('quizBar').style.width = '100%';
@@ -1594,7 +1650,7 @@ function renderQuestion(){
     quizState.t--;
     $('quizTime').textContent = String(quizState.t > 0 ? quizState.t : 0);
     $('quizBar').style.transition = 'width .9s linear';
-    $('quizBar').style.width = Math.max(0, (quizState.t/15)*100) + '%';
+    $('quizBar').style.width = Math.max(0, (quizState.t/20)*100) + '%';
     if(quizState.t <= 4){ $('quizTimePill').classList.add('warn'); }
     if(quizState.t <= 0){
       window.clearInterval(quizState.timer);
@@ -1629,7 +1685,7 @@ function answerQuiz(choice, btn){
   window.setTimeout(function(){
     if(!quizState){ return; }
     quizState.i++;
-    if(quizState.i >= 10){ endQuiz(); } else { renderQuestion(); }
+    if(quizState.i >= QUIZ_N){ endQuiz(); } else { renderQuestion(); }
   }, 1000);
 }
 
@@ -1638,14 +1694,14 @@ function endQuiz(){
   if(quizState.timer){ window.clearInterval(quizState.timer); }
   quizState = null;
   stopActive = null;
-  var prize = sc >= 9 ? 'خصم 30% على أول طلب 🔥' : (sc >= 7 ? 'خصم 25% على أول طلب' : (sc >= 5 ? 'خصم 15% على أول طلب' : 'خصم 10% على أول طلب'));
-  awardPrize(prize, 'جبت ' + sc + ' من 10 بكويز يلاغو ❓');
+  var prize = sc >= 5 ? 'خصم 30% على أول طلبية' : (sc >= 4 ? 'خصم 25% على أول طلبية' : (sc >= 2 ? 'خصم 20% على أول طلبية' : 'خصم 15% على أول طلبية'));
+  awardPrize(prize, 'جبت ' + sc + ' من ' + QUIZ_N + ' بكويز يلاغو ❓');
 }
 
 /* =========================================================
    GAME 4 — MEMORY MATCH (ميموري ماتش)
    ========================================================= */
-var MEM_EMOJI = ['🍕','🍔','🛒','📦','🏍️','🏪','🥤','🎁'];
+var MEM_EMOJI = ['🍕','🍔','🛒','📦','🏍️','🎁'];   /* 6 أزواج — أسهل للصغار */
 var memState = null;
 
 function startMemory(){
@@ -1706,7 +1762,7 @@ function flipCard(b){
     audio.good();
     var r = c.getBoundingClientRect();
     addSparks(r.left + r.width/2, r.top + r.height/2, 20);
-    if(memState.pairs >= 8){
+    if(memState.pairs >= 6){
       window.setTimeout(endMemory, 700);
     }
   } else {
@@ -1727,8 +1783,8 @@ function endMemory(){
   window.clearInterval(memState.timer);
   memState = null;
   stopActive = null;
-  var prize = mv <= 12 ? 'خصم 30% على أول طلب 🔥' : (mv <= 18 ? 'خصم 20% على أول طلب' : 'خصم 15% على أول طلب');
-  awardPrize(prize, 'خلّصت الـ 8 أزواج بـ ' + mv + ' حركة و ' + tt + ' ثانية 🃏');
+  var prize = mv <= 8 ? 'خصم 30% على أول طلبية' : (mv <= 13 ? 'خصم 25% على أول طلبية' : 'خصم 20% على أول طلبية');
+  awardPrize(prize, 'خلّصت الـ 6 أزواج بـ ' + mv + ' حركة و ' + tt + ' ثانية 🃏');
 }
 
 /* =========================================================
@@ -1740,9 +1796,9 @@ var tapState = null;
 function startTap(){
   var arena = $('tapArena');
   arena.innerHTML = '';
-  tapState = { score:0, t:15, streak:0, best:0, timer:0, spawnT:0, live:[], over:false };
+  tapState = { score:0, t:20, streak:0, best:0, timer:0, spawnT:0, live:[], over:false };
   $('tapScore').textContent = '0';
-  $('tapTime').textContent = '15';
+  $('tapTime').textContent = '20';
   $('tapStreak').textContent = '0';
   $('tapTime').parentNode.classList.remove('warn');
 
@@ -1752,7 +1808,7 @@ function startTap(){
     b.type = 'button';
     b.className = 'taptarget';
     b.textContent = pick(['⚡','🔥','🚀','💰','👆']);
-    var x = rnd(8, TAP_W - 112), y = rnd(8, TAP_H - 112);
+    var x = rnd(8, TAP_W - 128), y = rnd(8, TAP_H - 128);
     b.style.left = x + 'px';
     b.style.top = y + 'px';
     var dead = false;
@@ -1778,11 +1834,11 @@ function startTap(){
       kill(true);
     });
     arena.appendChild(b);
-    window.setTimeout(function(){ kill(false); }, 1050);
+    window.setTimeout(function(){ kill(false); }, 1500);
   }
 
   spawnTarget();
-  tapState.spawnT = window.setInterval(spawnTarget, 620);
+  tapState.spawnT = window.setInterval(spawnTarget, 700);
   tapState.timer = window.setInterval(function(){
     if(!tapState || tapState.over){ return; }
     tapState.t--;
@@ -1804,8 +1860,8 @@ function startTap(){
     cleanup();
     tapState = null;
     stopActive = null;
-    var prize = sc >= 22 ? 'خصم 30% على أول طلب 🔥' : (sc >= 15 ? 'خصم 25% على أول طلب' : (sc >= 8 ? 'خصم 15% على أول طلب' : 'خصم 10% على أول طلب'));
-    awardPrize(prize, 'دَست ' + sc + ' مرة بـ 15 ثانية (أفضل سلسلة ' + bs + ') 👆');
+    var prize = sc >= 24 ? 'خصم 30% على أول طلبية' : (sc >= 16 ? 'خصم 25% على أول طلبية' : (sc >= 8 ? 'خصم 20% على أول طلبية' : 'خصم 15% على أول طلبية'));
+    awardPrize(prize, 'دَست ' + sc + ' مرة بـ 20 ثانية (أطول سلسلة ' + bs + ') 👆');
   }
   stopActive = function(){ cleanup(); tapState = null; };
 }
@@ -1813,7 +1869,7 @@ function startTap(){
 /* =========================================================
    GAME 6 — MAZE (المتاهة)  procedural, recursive-backtracker
    ========================================================= */
-var MAZE_N = 11;
+var MAZE_N = 7;      /* متاهة صغيرة وسهلة للصغار */
 var mazeState = null;
 
 function buildMaze(n){
@@ -1937,10 +1993,10 @@ function mazeMove(dir){
     var st = mazeState.steps, tt = mazeState.t;
     mazeState = null;
     stopActive = null;
-    var prize = tt <= 25 ? 'خصم 30% على أول طلب 🔥' : (tt <= 45 ? 'خصم 20% على أول طلب' : 'خصم 15% على أول طلب');
+    var prize = tt <= 15 ? 'خصم 30% على أول طلبية' : (tt <= 30 ? 'خصم 25% على أول طلبية' : 'خصم 20% على أول طلبية');
     neama('🏁 وصلت!', 'explode', 190, 50);
     window.setTimeout(function(){
-      awardPrize(prize, 'خلّصت المتاهة بـ ' + st + ' خطوة و ' + tt + ' ثانية 🏁');
+      awardPrize(prize, 'وصلت للعلم بـ ' + st + ' خطوة و ' + tt + ' ثانية 🏁');
     }, 700);
   }
 }
@@ -2066,8 +2122,44 @@ function endPrice(){
   var sc = priceState.score;
   priceState = null;
   stopActive = null;
-  var prize = sc >= 5 ? 'خصم 30% على أول طلب 🔥' : (sc >= 4 ? 'خصم 25% على أول طلب' : (sc >= 2 ? 'خصم 15% على أول طلب' : 'خصم 10% على أول طلب'));
+  var prize = sc >= 5 ? 'خصم 30% على أول طلبية' : (sc >= 4 ? 'خصم 25% على أول طلبية' : (sc >= 2 ? 'خصم 20% على أول طلبية' : 'خصم 15% على أول طلبية'));
   awardPrize(prize, 'جبت ' + sc + ' من 5 بلعبة خمّن السعر 💰');
+}
+
+/* =========================================================
+   9a. BRAND LOGO — inline SVG build of the YallaGo mark
+   Single-file rule: no external image file. One source of
+   truth is injected into every [data-logo] host, and the
+   viewBox is fitted to the text as actually rendered.
+   ========================================================= */
+var LOGO_BLUE = '#0d8bf2';
+
+function logoSvg(vbw, pts, tipX){
+  return '<svg viewBox="0 22 ' + vbw + ' 152" preserveAspectRatio="xMidYMid meet" role="img" aria-label="YallaGo">'
+    + '<text class="yg-word" x="6" y="108" font-family="Tajawal, \'Segoe UI\', Arial, sans-serif"'
+    + ' font-size="106" font-weight="900" letter-spacing="-4" fill="currentColor">YallaGo!'
+    + '<tspan font-size="23" font-weight="700" dy="-60" letter-spacing="0" opacity=".72">®</tspan></text>'
+    + '<polygon points="' + pts + '" fill="' + LOGO_BLUE + '"/>'
+    + '<circle cx="' + tipX + '" cy="131" r="11" fill="currentColor"/>'
+    + '</svg>';
+}
+function paintLogos(vbw, pts, tipX){
+  var hosts = qsa('[data-logo]'), i, svg = logoSvg(vbw, pts, tipX);
+  for(i=0;i<hosts.length;i++){ hosts[i].innerHTML = svg; }
+}
+function fitLogos(){
+  /* provisional draw, then measure the real glyph run and redraw to fit */
+  paintLogos(560, '16,138 468,132 108,170', 468);
+  var t = document.querySelector('[data-logo] .yg-word');
+  if(!t || !t.getBBox){ return; }
+  try{
+    var bb = t.getBBox();
+    var right = bb.x + bb.width;
+    var tip = Math.round(right - 14);
+    var x0 = 14;
+    var pts = x0 + ',138 ' + tip + ',132 ' + Math.round(x0 + (tip - x0) * 0.22) + ',170';
+    paintLogos(Math.round(right + 16), pts, tip);
+  }catch(e){}
 }
 
 /* =========================================================
@@ -2086,7 +2178,7 @@ var KB_EN = [
 ];
 var KB_NUM = [['1','2','3'],['4','5','6'],['7','8','9']];
 
-var draft = { name:'', tel:'' };
+var draft = { name:'', tel:'', role:'', veh:'' };
 var focusField = 'name';
 var kbMode = 'ar';
 var player = null;          /* the visitor currently playing */
@@ -2125,15 +2217,16 @@ function firstName(){
 function clearPlayer(){
   player = null; playerIdx = -1;
   draft.name = ''; draft.tel = '';
+  draft.role = ''; draft.veh = '';
 }
 function paintPlayerPill(){
   var n = $('pillName'), t = $('pillTel'), h = $('gamesTitle');
   if(n && t){
     n.textContent = player ? player.name : '—';
-    t.textContent = player ? player.tel : '—';
+    t.textContent = player ? (player.tel + ' · ' + roleLabel()) : '—';
   }
   if(h){
-    h.textContent = player ? ('أهلاً ' + firstName() + ' — اختار لعبتك 🎯') : 'اختار لعبتك 🎯';
+    h.textContent = player ? ('أهلين ' + firstName() + ' — اختار لعبتك 🎯') : 'اختار لعبتك 🎯';
   }
 }
 function logPlay(gameKey, code, prizeText){
@@ -2177,11 +2270,40 @@ function paintFields(){
   if(nameOk(draft.name)){ fn.classList.add('ok'); } else { fn.classList.remove('ok'); }
   if(telOk(draft.tel)){ ft.classList.add('ok'); } else { ft.classList.remove('ok'); }
 
+  paintPicks();
   var go = $('btnStart');
   if(go){
-    if(nameOk(draft.name) && telOk(draft.tel)){ go.classList.remove('off'); }
+    if(formOk()){ go.classList.remove('off'); }
     else { go.classList.add('off'); }
   }
+}
+
+/* زبون ولا سفير — والسفير لازم يقلنا شو معو */
+function formOk(){
+  if(!nameOk(draft.name) || !telOk(draft.tel)){ return false; }
+  if(!draft.role){ return false; }
+  if(draft.role === 'ambassador' && !draft.veh){ return false; }
+  return true;
+}
+function paintPicks(){
+  var list = qsa('.pick'), i, el, r, v;
+  for(i=0;i<list.length;i++){
+    el = list[i];
+    r = el.getAttribute('data-role');
+    v = el.getAttribute('data-veh');
+    if((r && r === draft.role) || (v && v === draft.veh)){ el.classList.add('sel'); }
+    else { el.classList.remove('sel'); }
+  }
+  var vg = $('vehGroup');
+  if(vg){
+    if(draft.role === 'ambassador'){ vg.classList.remove('off'); }
+    else { vg.classList.add('off'); }
+  }
+}
+function roleLabel(){
+  if(!player){ return ''; }
+  if(player.role !== 'ambassador'){ return 'زبون 🛍️'; }
+  return 'سفير ' + (player.veh === 'car' ? 'مع سيارة 🚗' : 'مع دراجة 🏍️');
 }
 
 /* ---- on-screen keyboard ---- */
@@ -2272,6 +2394,7 @@ function gotoWelcome(reset){
   if(et){ et.textContent = ''; }
   kbMode = 'ar';
   focusField = 'name';
+  paintPicks();
   paintFields();
   renderKB();
   paintPlayersCount();
@@ -2280,17 +2403,29 @@ function gotoWelcome(reset){
 
 function tryStart(){
   var okN = nameOk(draft.name), okT = telOk(draft.tel);
-  $('errName').textContent = okN ? '' : 'اكتب اسمك (حرفين على الأقل)';
-  $('errTel').textContent  = okT ? '' : 'رقم موبايل صحيح: 09XXXXXXXX';
+  $('errName').textContent = okN ? '' : 'اكتب اسمك (حرفين عالأقل)';
+  $('errTel').textContent  = okT ? '' : 'رقم موبايل صح: 09XXXXXXXX';
   if(!okN || !okT){
     setFocus(!okN ? 'name' : 'tel');
     audio.bad();
     neama('🙏 كمّل معلوماتك', 'zip', 200, 50);
     return;
   }
+  if(!draft.role){
+    audio.bad();
+    neama('🙏 قلنا إنت زبون ولا سفير', 'zip', 200, 50);
+    return;
+  }
+  if(draft.role === 'ambassador' && !draft.veh){
+    audio.bad();
+    neama('🏍️ قلنا شو معك: سيارة ولا دراجة', 'zip', 200, 50);
+    return;
+  }
   player = {
     name: String(draft.name).replace(/\s+/g, ' ').trim(),
     tel: normTel(draft.tel),
+    role: draft.role,
+    veh: draft.role === 'ambassador' ? draft.veh : '',
     at: new Date().toISOString(),
     plays: []
   };
@@ -2319,6 +2454,23 @@ function tryStart(){
         setFocus(el.getAttribute('data-field'));
       });
     })(flds[i]);
+  }
+  var picks = qsa('.pick');
+  for(i=0;i<picks.length;i++){
+    (function(btn){
+      btn.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        var r = btn.getAttribute('data-role');
+        var v = btn.getAttribute('data-veh');
+        if(r){
+          draft.role = r;
+          if(r !== 'ambassador'){ draft.veh = ''; }
+        }
+        if(v){ draft.veh = v; }
+        audio.pop();
+        paintFields();
+      });
+    })(picks[i]);
   }
   on($('btnStart'), 'click', function(ev){ ev.stopPropagation(); tryStart(); });
   on($('btnSwitchPlayer'), 'click', function(ev){ ev.stopPropagation(); gotoWelcome(true); });
@@ -2351,6 +2503,8 @@ on($('smsInput'), 'keydown', function(ev){
 });
 on($('smsInput'), 'click', function(ev){ ev.stopPropagation(); });
 
+fitLogos();
+if(document.fonts && document.fonts.ready && document.fonts.ready.then){ document.fonts.ready.then(fitLogos); }
 drawWheel();
 paintCodesLeft();
 paintCooldown();
