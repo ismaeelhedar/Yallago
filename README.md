@@ -11,6 +11,8 @@ An interactive touchscreen booth experience for **YallaGo Pro** at **Damascus In
 - **صفحة واحدة مستقلة** — كل الـ HTML + CSS + JS بملف واحد (`index.html`)، بدون أي مكتبات خارجية.
   Single self-contained file — no build step, no dependencies. The only external request is the Google Fonts *Tajawal* stylesheet (falls back to Tahoma offline).
 - **واجهة عربية RTL** بمقاس 1280×800، تتحجّم تلقائياً لأي شاشة.
+- **شاشة ترحيب وتسجيل** — كل لاعب يدخل اسمه ورقم موبايله قبل ما يختار التحدي، مع **كيبورد على الشاشة** (عربي / ABC / لوحة أرقام) لأنه أجهزة الكيوسك بدون كيبورد فيزيائي.
+  Registration screen with a built-in on-screen keyboard (Arabic / Latin / numeric pad) — kiosks have no physical keyboard.
 - **7 ألعاب كاملة** / 7 fully playable games:
 
 | اللعبة | Game | التفاصيل |
@@ -28,6 +30,56 @@ An interactive touchscreen booth experience for **YallaGo Pro** at **Damascus In
 - **نظام "النعامة"** — رسائل عربية متحرّكة (`مبروووك!`, `صح!`, `ولّع!`, `طابقت!` …) بثلاث حركات مختلفة.
 - **موسيقى محيطة مُولَّدة** بـ Web Audio API: `Cmaj7 → Am7 → Fmaj7 → G7` مع باص ساب، نغمات عشوائية، وصدى بالـ delay. تبدأ بعد أول لمسة (سياسة autoplay) وفيها زر كتم.
 - **جاهزة للبوث**: رجوع تلقائي للرئيسية بعد **30 ثانية** خمول، و**5 ثواني** فاصل بين كل لعبة، وتعطيل قائمة الزر الأيمن والسحب.
+
+---
+
+## 🔄 مسار الزائر / Visitor flow
+
+```
+شاشة الجذب (الرئيسية)
+        │  🎮 العب واربح كود خصم!
+        ▼
+شاشة الترحيب والتسجيل  ──  الاسم + رقم الموبايل (كيبورد على الشاشة)
+        │  يلا نبلّش!
+        ▼
+اختيار اللعبة  ──  «أهلاً {الاسم} — اختار لعبتك 🎯»  +  🔄 لاعب جديد
+        │
+        ▼
+اللعبة (واحدة من 7)
+        │
+        ▼
+شاشة الجائزة  ──  «مبروووك {الاسم}!» + الكود + QR + الرقم جاهز بحقل الـ SMS
+        │
+        ├── 🔁 العب مرة تانية  →  نفس اللاعب يرجع لاختيار اللعبة
+        ├── 👤 لاعب جديد       →  شاشة التسجيل من جديد
+        └── 🏠 الرئيسية / خمول 30 ثانية  →  تنتهي جلسة اللاعب
+```
+
+**التحقق من المدخلات / Validation**
+
+- الاسم: حرفين على الأقل، حتى 24 حرف.
+- الرقم: يُطبَّع تلقائياً (`+963` / `00963` / `9XXXXXXXX` → `09XXXXXXXX`) ولازم يكون 10 أرقام تبدأ بـ `09`.
+
+**بيانات اللاعبين / Collected data**
+
+تُخزَّن محلياً بالمتصفح فقط (`localStorage`) — ما في أي إرسال لسيرفر:
+
+Stored locally in the browser only — nothing is sent to any server:
+
+| المفتاح / Key | المحتوى |
+|---|---|
+| `yg_players` | آخر 400 لاعب: `{ name, tel, at, plays:[{ g, code, prize, at }] }` |
+| `yg_players_total` | العدد الكلي للاعبين |
+| `yg_codes_left` | الأكواد المتبقية |
+
+لتصدير القائمة من الـ console:
+
+```js
+copy(JSON.parse(localStorage.getItem('yg_players')))
+```
+
+> ⚠️ لأن التخزين محلي، احرص تسحب البيانات من **نفس الجهاز ونفس المتصفح** بنهاية كل يوم معرض.
+> Because storage is local, export from the same machine/browser at the end of each fair day.
 
 ---
 

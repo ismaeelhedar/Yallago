@@ -283,6 +283,64 @@ button,input{font-family:inherit;cursor:none}
 .prize-actions{display:flex;gap:14px;margin-top:20px}
 .prize-actions .btn{padding:15px 34px;font-size:21px}
 
+/* ---------- welcome / registration ---------- */
+.wel-wrap{margin-top:52px;padding:24px 34px;display:flex;flex-direction:column;align-items:center;width:1000px}
+.wel-title{font-size:41px;font-weight:900;text-shadow:0 8px 30px rgba(0,0,0,.45)}
+.wel-title span{color:var(--gold)}
+.wel-sub{font-size:18px;color:var(--muted);font-weight:600;margin-top:6px;text-align:center}
+.wel-fields{display:flex;gap:18px;margin-top:18px}
+.field{width:420px}
+.field label{display:block;font-size:16px;font-weight:800;color:#dbeaff;margin-bottom:6px}
+.field .box{
+  width:100%;height:62px;border-radius:16px;background:rgba(0,0,0,.36);
+  border:2px solid var(--line);display:flex;align-items:center;padding:0 18px;gap:8px;
+  transition:border-color .2s,box-shadow .2s
+}
+.field.on .box{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,207,92,.16)}
+.field.ok .box{border-color:rgba(56,211,159,.8)}
+.field .val{flex:1;text-align:right;font-size:24px;font-weight:800;white-space:nowrap;overflow:hidden}
+.field .val.ph{color:rgba(255,255,255,.32);font-weight:600}
+.field.tel .val{direction:ltr;text-align:right;letter-spacing:1.5px}
+.field .caret{width:2px;height:28px;background:var(--gold);opacity:0}
+.field.on .caret{opacity:1;animation:blinkCaret 1s step-end infinite}
+@keyframes blinkCaret{50%{opacity:0}}
+.field .err{font-size:15px;font-weight:700;color:var(--bad);margin-top:5px;min-height:20px}
+.field.ok .err{color:var(--ok)}
+
+.kb{margin-top:12px;padding:12px;border-radius:20px;background:rgba(0,0,0,.32);border:1px solid var(--line)}
+.kb-rows{display:flex;flex-direction:column;gap:8px;align-items:center}
+.kb-row{display:flex;gap:8px}
+.key{
+  min-width:62px;height:52px;padding:0 12px;border-radius:13px;font-size:23px;font-weight:800;
+  background:rgba(255,255,255,.1);color:#fff;border:1px solid var(--line);
+  transition:transform .1s,background .15s,border-color .15s
+}
+.key:hover{background:rgba(255,207,92,.24);border-color:rgba(255,207,92,.6)}
+.key:active{transform:scale(.92)}
+.key.wide{min-width:190px}
+.key.del{background:rgba(255,107,107,.2);border-color:rgba(255,107,107,.42)}
+.key.mode{background:rgba(0,91,170,.5);border-color:rgba(90,182,255,.5);font-size:19px;min-width:96px}
+.key.go{background:linear-gradient(160deg,#ffe9a8,var(--gold) 45%,var(--gold-deep));color:#3a2600;min-width:120px}
+.kb.num .key{min-width:104px;height:60px;font-size:29px}
+.kb.num .key.mode{min-width:124px;font-size:19px}
+
+.wel-go{margin-top:14px;padding:16px 52px;font-size:26px}
+.wel-go.off{filter:grayscale(.65) brightness(.85);box-shadow:none}
+.wel-note{margin-top:10px;font-size:15px;font-weight:600;color:var(--muted)}
+.wel-note b{color:#dbeaff}
+
+.player-pill{
+  margin-top:12px;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 20px;border-radius:999px;
+  font-size:18px;font-weight:700;color:#dbeaff;background:rgba(0,0,0,.32);border:1px solid var(--line)
+}
+.player-pill b{color:var(--gold);font-size:20px}
+.player-pill .tel{direction:ltr;color:var(--muted);font-size:16px;font-weight:600}
+.player-pill button{
+  padding:7px 18px;border-radius:999px;font-size:15px;font-weight:800;color:#fff;
+  background:rgba(255,255,255,.13);border:1px solid var(--line)
+}
+.player-pill button:hover{background:rgba(255,207,92,.26);border-color:rgba(255,207,92,.6)}
+
 /* ---------- toasts (Neama) ---------- */
 #toasts{position:fixed;top:0;left:0;width:100%;height:100%;z-index:65;pointer-events:none;overflow:hidden}
 .neama{
@@ -372,14 +430,45 @@ button,input{font-family:inherit;cursor:none}
   <div class="cooldown-note" id="cooldownNote"></div>
 </section>
 
+<!-- ================= WELCOME / REGISTRATION ================= -->
+<section class="screen" id="scr-welcome">
+  <div class="topbar">
+    <div class="logo logo-sm">YallaGo<span class="dot"> Pro</span></div>
+    <button class="btn btn-ghost btn-back" data-nav="home" type="button">⬅ الرئيسية</button>
+  </div>
+  <div class="wel-wrap glass">
+    <div class="wel-title">أهلين وسهلين بـ <span>يلاغو برو</span>! 👋</div>
+    <div class="wel-sub">سجّل اسمك ورقم موبايلك، وبعدين اختار التحدي واربح كود خصم 🎁</div>
+
+    <div class="wel-fields">
+      <div class="field" id="fldName" data-field="name">
+        <label>👤 الاسم</label>
+        <div class="box"><span class="val ph" id="valName">اكتب اسمك هون</span><span class="caret"></span></div>
+        <div class="err" id="errName"></div>
+      </div>
+      <div class="field tel" id="fldTel" data-field="tel">
+        <label>📱 رقم الموبايل</label>
+        <div class="box"><span class="val ph" id="valTel">09XXXXXXXX</span><span class="caret"></span></div>
+        <div class="err" id="errTel"></div>
+      </div>
+    </div>
+
+    <div class="kb" id="kbWrap"><div class="kb-rows" id="kbRows"></div></div>
+
+    <button class="btn btn-gold wel-go off" id="btnStart" type="button">يلا نبلّش! 🎮</button>
+    <div class="wel-note">🔒 معلوماتك تُستخدم لإرسال كود الخصم وعروض يلاغو برو فقط — عدد اللاعبين اليوم: <b id="playersCount">0</b></div>
+  </div>
+</section>
+
 <!-- ================= GAME SELECTION ================= -->
 <section class="screen" id="scr-games">
   <div class="topbar">
     <div class="logo logo-sm">YallaGo<span class="dot"> Pro</span></div>
     <button class="btn btn-ghost btn-back" data-nav="home" type="button">⬅ الرئيسية</button>
   </div>
-  <div class="sec-title">اختار لعبتك 🎯</div>
+  <div class="sec-title" id="gamesTitle">اختار لعبتك 🎯</div>
   <div class="sec-sub">كل لعبة بتربحك كود خصم من يلاغو برو</div>
+  <div class="player-pill" id="playerPill">👤 <b id="pillName">—</b> <span class="tel" id="pillTel">—</span><button id="btnSwitchPlayer" type="button">🔄 لاعب جديد</button></div>
   <div class="gsel">
     <button class="gcard" data-game="wheel"  style="animation-delay:.05s" type="button"><div class="em">🎡</div><div class="nm">عجلة الحظ</div><div class="sb">دوّر واربح</div></button>
     <button class="gcard" data-game="catch"  style="animation-delay:.12s" type="button"><div class="em">🍕</div><div class="nm">سفير الالتقاط</div><div class="sb">30 ثانية</div></button>
@@ -556,6 +645,7 @@ button,input{font-family:inherit;cursor:none}
     </div>
     <div class="prize-actions">
       <button class="btn btn-gold" id="btnAgain" type="button">🔁 العب مرة تانية</button>
+      <button class="btn btn-ghost" id="btnNewPlayer" type="button">👤 لاعب جديد</button>
       <button class="btn btn-ghost" data-nav="home" type="button">🏠 الرئيسية</button>
     </div>
     <div class="cooldown-note" id="cooldownNote3"></div>
@@ -975,7 +1065,7 @@ on(muteBtn, 'click', function(ev){
    6. NAVIGATION / IDLE RESET / GAME COOLDOWN
    ========================================================= */
 var SCREENS = {
-  home:'scr-home', games:'scr-games', prize:'scr-prize',
+  home:'scr-home', welcome:'scr-welcome', games:'scr-games', prize:'scr-prize',
   wheel:'scr-wheel', catch:'scr-catch', quiz:'scr-quiz',
   memory:'scr-memory', tap:'scr-tap', maze:'scr-maze', price:'scr-price'
 };
@@ -1004,6 +1094,8 @@ function showScreen(key){
   markActivity();
 }
 function goHome(){
+  clearPlayer();
+  paintPlayerPill();
   showScreen('home');
   restartCardAnims('#scr-home .svc');
 }
@@ -1032,6 +1124,11 @@ function paintCooldown(){
 }
 
 function openGame(key){
+  if(!player){
+    neama('📝 سجّل اسمك ورقمك أول', 'zip', 200, 50);
+    gotoWelcome(true);
+    return;
+  }
   if(cooldownLeft() > 0){
     neama('⏳ استنى ' + Math.ceil(cooldownLeft()/1000) + ' ثانية', 'zip', 210, 50);
     audio.bad();
@@ -1072,8 +1169,7 @@ function openGame(key){
 
 on($('btnPlay'), 'click', function(ev){
   ev.stopPropagation();
-  showScreen('games');
-  restartCardAnims('#scr-games .gcard');
+  gotoWelcome(true);
 });
 on($('btnAgain'), 'click', function(ev){
   ev.stopPropagation();
@@ -1171,16 +1267,18 @@ function drawQR(code){
 
 function awardPrize(prizeText, subText, titleText){
   var code = genCode();
+  var fromGame = current;
   $('prizeCode').textContent = code;
   $('prizeWhat').textContent = prizeText;
   $('prizeSub').textContent = subText ? subText : 'ربحت كود خصم من يلاغو برو';
-  $('prizeTitle').textContent = titleText ? titleText : '🎉 مبروووك!';
+  $('prizeTitle').textContent = titleText ? titleText : ('🎉 مبروووك' + (player ? ' ' + firstName() : '') + '!');
   drawQR(code);
   if(codesLeft > 0){ codesLeft--; }
   try{ window.localStorage.setItem('yg_codes_left', String(codesLeft)); }catch(e){}
   paintCodesLeft();
   var smsi = $('smsInput');
-  if(smsi){ smsi.value = ''; }
+  if(smsi){ smsi.value = player ? player.tel : ''; }
+  logPlay(fromGame, code, prizeText);
   lastGameEnd = new Date().getTime();
   showScreen('prize');
   burstConfetti(190);
@@ -1973,6 +2071,276 @@ function endPrice(){
 }
 
 /* =========================================================
+   9. PLAYER REGISTRATION — welcome screen + on-screen keyboard
+   (touchscreen booths have no physical keyboard, so we ship one)
+   ========================================================= */
+var KB_AR = [
+  ['ض','ص','ث','ق','ف','غ','ع','ه','خ','ح','ج'],
+  ['ش','س','ي','ب','ل','ا','ت','ن','م','ك','ط'],
+  ['ئ','ء','ؤ','ر','ى','ة','و','ز','ظ','د','ذ']
+];
+var KB_EN = [
+  ['Q','W','E','R','T','Y','U','I','O','P'],
+  ['A','S','D','F','G','H','J','K','L'],
+  ['Z','X','C','V','B','N','M']
+];
+var KB_NUM = [['1','2','3'],['4','5','6'],['7','8','9']];
+
+var draft = { name:'', tel:'' };
+var focusField = 'name';
+var kbMode = 'ar';
+var player = null;          /* the visitor currently playing */
+var playerIdx = -1;
+var players = [];
+var playersTotal = 0;
+
+try{
+  var rawPl = window.localStorage.getItem('yg_players');
+  if(rawPl){ players = JSON.parse(rawPl); }
+  if(!players || typeof players.length !== 'number'){ players = []; }
+}catch(e){ players = []; }
+try{
+  playersTotal = parseInt(window.localStorage.getItem('yg_players_total'), 10) || 0;
+}catch(e){ playersTotal = 0; }
+
+function savePlayers(){
+  try{
+    if(players.length > 400){
+      players = players.slice(players.length - 400);
+      playerIdx = players.length - 1;
+    }
+    window.localStorage.setItem('yg_players', JSON.stringify(players));
+    window.localStorage.setItem('yg_players_total', String(playersTotal));
+  }catch(e){}
+}
+function paintPlayersCount(){
+  var el = $('playersCount');
+  if(el){ el.textContent = String(playersTotal); }
+}
+function firstName(){
+  if(!player){ return ''; }
+  var parts = player.name.split(' ');
+  return parts[0];
+}
+function clearPlayer(){
+  player = null; playerIdx = -1;
+  draft.name = ''; draft.tel = '';
+}
+function paintPlayerPill(){
+  var n = $('pillName'), t = $('pillTel'), h = $('gamesTitle');
+  if(n && t){
+    n.textContent = player ? player.name : '—';
+    t.textContent = player ? player.tel : '—';
+  }
+  if(h){
+    h.textContent = player ? ('أهلاً ' + firstName() + ' — اختار لعبتك 🎯') : 'اختار لعبتك 🎯';
+  }
+}
+function logPlay(gameKey, code, prizeText){
+  if(!player || playerIdx < 0){ return; }
+  player.plays.push({ g:gameKey, code:code, prize:prizeText, at:new Date().toISOString() });
+  players[playerIdx] = player;
+  savePlayers();
+}
+
+/* ---- validation ---- */
+function normTel(s){
+  var d = String(s).replace(/[^0-9]/g, '');
+  if(d.indexOf('00963') === 0){ d = d.substring(5); }
+  else if(d.indexOf('963') === 0 && d.length > 10){ d = d.substring(3); }
+  if(d.length === 9 && d.charAt(0) === '9'){ d = '0' + d; }
+  return d;
+}
+function telOk(s){
+  var d = normTel(s);
+  return d.length === 10 && d.indexOf('09') === 0;
+}
+function nameOk(s){
+  return String(s).replace(/\s+/g, ' ').trim().length >= 2;
+}
+
+/* ---- field painting ---- */
+function paintFields(){
+  var vn = $('valName'), vt = $('valTel');
+  var fn = $('fldName'), ft = $('fldTel');
+  if(!vn || !vt){ return; }
+
+  if(draft.name){ vn.textContent = draft.name; vn.classList.remove('ph'); }
+  else { vn.textContent = 'اكتب اسمك هون'; vn.classList.add('ph'); }
+
+  if(draft.tel){ vt.textContent = draft.tel; vt.classList.remove('ph'); }
+  else { vt.textContent = '09XXXXXXXX'; vt.classList.add('ph'); }
+
+  if(focusField === 'name'){ fn.classList.add('on'); ft.classList.remove('on'); }
+  else { ft.classList.add('on'); fn.classList.remove('on'); }
+
+  if(nameOk(draft.name)){ fn.classList.add('ok'); } else { fn.classList.remove('ok'); }
+  if(telOk(draft.tel)){ ft.classList.add('ok'); } else { ft.classList.remove('ok'); }
+
+  var go = $('btnStart');
+  if(go){
+    if(nameOk(draft.name) && telOk(draft.tel)){ go.classList.remove('off'); }
+    else { go.classList.add('off'); }
+  }
+}
+
+/* ---- on-screen keyboard ---- */
+function kbInsert(ch){
+  if(focusField === 'name'){
+    if(draft.name.length < 24){ draft.name += ch; }
+  } else {
+    if(draft.tel.length < 14){ draft.tel += ch; }
+  }
+  audio.blip();
+  paintFields();
+}
+function kbDel(){
+  if(focusField === 'name'){ draft.name = draft.name.substring(0, draft.name.length-1); }
+  else { draft.tel = draft.tel.substring(0, draft.tel.length-1); }
+  audio.tick();
+  paintFields();
+}
+function setFocus(f){
+  focusField = f;
+  paintFields();
+  renderKB();
+}
+function makeKey(label, cls, fn){
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'key' + (cls ? ' ' + cls : '');
+  b.textContent = label;
+  b.addEventListener('click', function(ev){
+    ev.stopPropagation();
+    fn();
+  });
+  return b;
+}
+function renderKB(){
+  var host = $('kbRows'), wrap = $('kbWrap');
+  if(!host){ return; }
+  host.innerHTML = '';
+  var rows, r, c, rowEl;
+
+  if(focusField === 'tel'){
+    wrap.classList.add('num');
+    rows = KB_NUM;
+    for(r=0;r<rows.length;r++){
+      rowEl = document.createElement('div');
+      rowEl.className = 'kb-row';
+      for(c=0;c<rows[r].length;c++){
+        (function(ch){ rowEl.appendChild(makeKey(ch, '', function(){ kbInsert(ch); })); })(rows[r][c]);
+      }
+      host.appendChild(rowEl);
+    }
+    rowEl = document.createElement('div');
+    rowEl.className = 'kb-row';
+    rowEl.appendChild(makeKey('⌫', 'del', kbDel));
+    rowEl.appendChild(makeKey('0', '', function(){ kbInsert('0'); }));
+    rowEl.appendChild(makeKey('👤 الاسم', 'mode', function(){ setFocus('name'); }));
+    host.appendChild(rowEl);
+    return;
+  }
+
+  wrap.classList.remove('num');
+  rows = (kbMode === 'ar') ? KB_AR : KB_EN;
+  for(r=0;r<rows.length;r++){
+    rowEl = document.createElement('div');
+    rowEl.className = 'kb-row';
+    for(c=0;c<rows[r].length;c++){
+      (function(ch){ rowEl.appendChild(makeKey(ch, '', function(){ kbInsert(ch); })); })(rows[r][c]);
+    }
+    host.appendChild(rowEl);
+  }
+  rowEl = document.createElement('div');
+  rowEl.className = 'kb-row';
+  rowEl.appendChild(makeKey(kbMode === 'ar' ? 'ABC' : 'عربي', 'mode', function(){
+    kbMode = (kbMode === 'ar') ? 'en' : 'ar';
+    renderKB();
+  }));
+  rowEl.appendChild(makeKey('مسافة', 'wide', function(){ kbInsert(' '); }));
+  rowEl.appendChild(makeKey('⌫', 'del', kbDel));
+  rowEl.appendChild(makeKey('📱 الرقم', 'mode', function(){ setFocus('tel'); }));
+  host.appendChild(rowEl);
+}
+
+/* ---- entering / leaving the welcome screen ---- */
+function gotoWelcome(reset){
+  if(reset){ clearPlayer(); }
+  var en = $('errName'), et = $('errTel');
+  if(en){ en.textContent = ''; }
+  if(et){ et.textContent = ''; }
+  kbMode = 'ar';
+  focusField = 'name';
+  paintFields();
+  renderKB();
+  paintPlayersCount();
+  showScreen('welcome');
+}
+
+function tryStart(){
+  var okN = nameOk(draft.name), okT = telOk(draft.tel);
+  $('errName').textContent = okN ? '' : 'اكتب اسمك (حرفين على الأقل)';
+  $('errTel').textContent  = okT ? '' : 'رقم موبايل صحيح: 09XXXXXXXX';
+  if(!okN || !okT){
+    setFocus(!okN ? 'name' : 'tel');
+    audio.bad();
+    neama('🙏 كمّل معلوماتك', 'zip', 200, 50);
+    return;
+  }
+  player = {
+    name: String(draft.name).replace(/\s+/g, ' ').trim(),
+    tel: normTel(draft.tel),
+    at: new Date().toISOString(),
+    plays: []
+  };
+  players.push(player);
+  playerIdx = players.length - 1;
+  playersTotal++;
+  savePlayers();
+  paintPlayersCount();
+  paintPlayerPill();
+  audio.good();
+  addSparks(FW*0.5, FH*0.42, 34);
+  neama('أهلين ' + firstName() + '! 👋', 'explode', 190, 50);
+  window.setTimeout(function(){
+    showScreen('games');
+    restartCardAnims('#scr-games .gcard');
+  }, 520);
+}
+
+/* ---- wiring ---- */
+(function(){
+  var flds = qsa('.field[data-field]'), i;
+  for(i=0;i<flds.length;i++){
+    (function(el){
+      el.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        setFocus(el.getAttribute('data-field'));
+      });
+    })(flds[i]);
+  }
+  on($('btnStart'), 'click', function(ev){ ev.stopPropagation(); tryStart(); });
+  on($('btnSwitchPlayer'), 'click', function(ev){ ev.stopPropagation(); gotoWelcome(true); });
+  on($('btnNewPlayer'), 'click', function(ev){ ev.stopPropagation(); gotoWelcome(true); });
+
+  /* a physical keyboard still works, handy for testing and for USB keypads */
+  window.addEventListener('keydown', function(ev){
+    if(current !== 'welcome'){ return; }
+    if(ev.key === 'Backspace'){ ev.preventDefault(); kbDel(); return; }
+    if(ev.key === 'Enter'){ tryStart(); return; }
+    if(ev.key === 'Tab'){ ev.preventDefault(); setFocus(focusField === 'name' ? 'tel' : 'name'); return; }
+    if(ev.key && ev.key.length === 1 && !ev.ctrlKey && !ev.altKey && !ev.metaKey){
+      if(focusField === 'tel'){
+        if(ev.key >= '0' && ev.key <= '9'){ kbInsert(ev.key); }
+      } else {
+        kbInsert(ev.key);
+      }
+    }
+  });
+})();
+
+/* =========================================================
    8. BOOT
    ========================================================= */
 document.addEventListener('contextmenu', function(ev){ ev.preventDefault(); });
@@ -1986,6 +2354,10 @@ on($('smsInput'), 'click', function(ev){ ev.stopPropagation(); });
 drawWheel();
 paintCodesLeft();
 paintCooldown();
+paintFields();
+renderKB();
+paintPlayersCount();
+paintPlayerPill();
 showScreen('home');
 
 })();
