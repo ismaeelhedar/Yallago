@@ -130,6 +130,11 @@ button,input{font-family:inherit;cursor:none}
 @keyframes ghostSpin{to{transform:rotate(360deg)}}
 
 .home-grid{display:flex;align-items:center;gap:48px;width:100%;height:100%;direction:ltr;position:relative;z-index:1}
+/* the fair badge sits centred at the very top, above the two columns */
+#scr-home .home-badge{
+  position:absolute;top:24px;left:50%;transform:translateX(-50%);
+  margin-top:0;z-index:3;white-space:nowrap
+}
 .home-brand{
   flex:0 0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;
   border-left:4px solid var(--accent);padding-left:30px;margin-right:20px
@@ -181,10 +186,49 @@ button,input{font-family:inherit;cursor:none}
 .logo-xl{font-size:88px}
 .logo-sm{font-size:30px}
 
-.slogan{margin-top:2px;font-size:35px;font-weight:800;color:var(--white);letter-spacing:.5px}
+.slogan{margin-top:4px;font-size:35px;font-weight:800;color:var(--white);letter-spacing:.5px}
 .slogan b{color:var(--accent-2);font-weight:900}
-.tagline{margin-top:6px;font-family:'Montserrat',Arial,sans-serif;font-size:29px;font-weight:700;letter-spacing:.6px;color:#e8f2ff;text-shadow:0 6px 26px rgba(0,0,0,.45)}
+.tagline{margin-top:10px;font-family:'Montserrat',Arial,sans-serif;font-size:29px;font-weight:700;letter-spacing:.6px;color:#e8f2ff;text-shadow:0 6px 26px rgba(0,0,0,.45)}
 .hello{margin-top:12px;font-size:24px;font-weight:800;color:rgba(255,255,255,.9);text-shadow:0 6px 24px rgba(0,0,0,.3)}
+.hello b{color:#fff;font-weight:900}
+
+/* ---------- thanks / goodbye ---------- */
+.thx-wrap{
+  margin-top:46px;padding:30px 54px 26px;width:660px;
+  display:flex;flex-direction:column;align-items:center;text-align:center
+}
+.thx-title{
+  font-size:var(--fs-3xl);font-weight:900;color:#fff;margin-top:8px;
+  animation:popIn .6s cubic-bezier(.22,1.5,.36,1) both
+}
+.thx-sub{font-size:var(--fs-lg);font-weight:800;color:var(--accent-2);margin-top:8px}
+/* the ticket is a touch smaller here — it is a keepsake now, not the reveal */
+.thx-ticket{width:520px;margin-top:20px}
+.thx-ticket .ticket-body{padding:16px 24px 20px}
+.thx-ticket .prize-amount{font-size:var(--fs-3xl)}
+.thx-sms{
+  margin-top:18px;padding:12px 24px;border-radius:16px;
+  font-size:var(--fs-md);font-weight:700;color:#ddeeff;
+  background:rgba(0,26,52,.45);border:1px solid rgba(255,255,255,.2)
+}
+.thx-sms b{color:#fff;font-weight:900}
+.thx-sms .num{
+  font-family:'Montserrat',Arial,sans-serif;font-weight:900;color:var(--accent);
+  letter-spacing:1px;margin-right:4px
+}
+.thx-hint{font-size:var(--fs-md);font-weight:700;color:#ddeeff;margin-top:20px}
+.thx-hint b{color:#fff;font-family:'Montserrat',Arial,sans-serif}
+.thx-actions{display:flex;gap:14px;margin-top:24px}
+.thx-actions .btn{padding:14px 36px;font-size:var(--fs-md)}
+.prize-note-shot{
+  margin-top:16px;padding:8px 22px;border-radius:999px;
+  font-size:var(--fs-sm);font-weight:800;color:#ddeeff;
+  background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2)
+}
+.prize-note-shot b{
+  display:inline-block;min-width:26px;margin-right:4px;
+  font-size:var(--fs-md);font-weight:900;color:#fff
+}
 
 /* ---------- prize extras ---------- */
 .prize-slogan{margin-top:12px;font-size:20px;font-weight:800;color:var(--accent);opacity:.9}
@@ -200,7 +244,8 @@ button,input{font-family:inherit;cursor:none}
 /* ---------- service cards ---------- */
 .svc-row{display:flex;gap:24px;margin-top:22px;perspective:1100px}
 .svc{
-  width:250px;height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  width:250px;height:246px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  font-family:inherit;text-align:center;
   background:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border:1px solid var(--line);border-radius:22px;position:relative;overflow:hidden;color:#fff;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 20px 46px rgba(0,26,52,.4);
@@ -208,7 +253,29 @@ button,input{font-family:inherit;cursor:none}
   transition:box-shadow .25s, border-color .25s;
 }
 .svc:after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.85}
-.svc:hover{border-color:rgba(255,255,255,.5);box-shadow:0 18px 46px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.25) inset}
+.svc:hover{
+  border-color:rgba(255,255,255,.72);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 26px 56px rgba(0,26,52,.5)
+}
+.svc:active{filter:brightness(1.12)}
+/* the chip is the affordance: a white pill that says "this one opens" */
+.svc .go{
+  margin-top:4px;padding:9px 20px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:var(--fs-xs);font-weight:900;color:var(--blue);
+  background:#fff;box-shadow:0 8px 20px rgba(0,20,44,.4);
+  transition:gap .2s
+}
+.svc .go b{font-size:var(--fs-sm);line-height:1;transition:transform .2s}
+.svc:hover .go b{transform:translateX(-5px)}
+/* a sheen that sweeps the card every few seconds so it never looks inert */
+.svc:before{
+  content:"";position:absolute;top:0;bottom:0;width:55%;left:-70%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);
+  animation:svcSheen 4.6s ease-in-out infinite
+}
+.svc:nth-child(2):before{animation-delay:2.3s}
+@keyframes svcSheen{0%,62%{left:-70%}100%{left:120%}}
 .svc .em{font-size:46px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45));animation:floaty 3.4s ease-in-out infinite}
 .svc .nm{font-size:29px;font-weight:900;letter-spacing:.5px}
 .svc .sb{font-size:17px;font-weight:600;color:rgba(255,255,255,.82)}
@@ -525,36 +592,71 @@ button,input{font-family:inherit;cursor:none}
 }
 .ticket-body{padding:20px 30px 26px}
 .ticket .lbl{font-size:17px;color:var(--muted);font-weight:700}
-.ticket .val{
-  display:flex;justify-content:center;gap:5px;margin-top:12px;min-height:66px;
-  font-family:'Montserrat',Arial,sans-serif
+.prize-amount{
+  margin-top:6px;font-size:50px;font-weight:900;color:var(--accent);
+  line-height:1.15;letter-spacing:-.5px;text-shadow:0 10px 34px rgba(0,0,0,.45)
 }
-.ticket .prz{font-size:29px;font-weight:900;color:#fff;margin-top:14px}
+.ticket-foot{
+  margin-top:12px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.28);
+  font-size:17px;font-weight:700;color:#ddeeff
+}
 
-/* split-flap tiles: each character lands on its own beat */
-.flap{
-  display:inline-block;min-width:42px;height:64px;line-height:64px;
-  font-size:40px;font-weight:900;color:var(--accent);
-  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.24);border-radius:9px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.3), inset 0 -14px 20px rgba(0,0,0,.28);
-  position:relative;overflow:hidden;
-  transform-origin:50% 0;
-}
-/* the hairline where a real split-flap hinges */
-.flap:after{
-  content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.45)
-}
-.flap.dash{min-width:22px;background:none;border:0;box-shadow:none;color:rgba(255,255,255,.5)}
-.flap.dash:after{display:none}
-.flap.rolling{animation:flapRoll .09s linear infinite}
-.flap.landed{animation:flapLand .34s cubic-bezier(.2,1.5,.4,1)}
-@keyframes flapRoll{from{transform:rotateX(0deg)}to{transform:rotateX(-58deg)}}
-@keyframes flapLand{0%{transform:rotateX(-70deg)}60%{transform:rotateX(12deg)}100%{transform:rotateX(0)}}
+/* (the split-flap board was removed with the on-screen code) */
 .prize-actions{display:flex;gap:14px;margin-top:20px}
 .prize-actions .btn{padding:15px 34px;font-size:20px}
 
 /* ---------- welcome / registration ---------- */
-.wel-wrap{margin-top:40px;padding:22px 34px 24px;display:flex;flex-direction:column;align-items:center;width:1000px}
+.wel-wrap{
+  margin-top:34px;padding:24px;display:flex;flex-direction:column;align-items:center;width:1220px;
+  animation:welFloat 7s ease-in-out infinite
+}
+/* ltr so the brand column lands on the physical left; each side flips back */
+.wel-grid{display:flex;width:100%;align-items:stretch;direction:ltr}
+.wel-brand{
+  flex:0 0 320px;direction:rtl;display:flex;flex-direction:column;justify-content:center;gap:18px;
+  /* everything in this column shares one centre: the mark, the line under it
+     and the two service rows all sit on the same axis */
+  align-items:center;text-align:center;
+  padding:6px 0 6px 0;padding-right:28px;border-right:1px solid rgba(255,255,255,.2)
+}
+/* min-width:0 is the important bit: without it the column refuses to shrink
+   to its share and overflows the card instead */
+.wel-form{flex:1;min-width:0;direction:rtl;display:flex;flex-direction:column;align-items:center;padding-left:30px}
+.wel-form .field{width:356px}
+
+/* ---- the brand column ---- */
+.wel-brand-tag{
+  font-family:'Montserrat',Arial,sans-serif;font-size:var(--fs-sm);font-weight:700;
+  letter-spacing:.6px;color:var(--accent-2)
+}
+.wel-brand-copy{
+  font-size:var(--fs-md);font-weight:600;line-height:1.75;color:rgba(255,255,255,.82)
+}
+.wel-brand-copy b{color:#fff;font-weight:800}
+.wel-svc{list-style:none;display:flex;flex-direction:column;gap:10px;width:100%}
+.wel-svc li{
+  display:flex;align-items:center;justify-content:flex-start;gap:14px;
+  padding:11px 16px;border-radius:16px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2)
+}
+/* a fixed slot, so both emoji sit on the same vertical line */
+.wel-svc .e{
+  flex:0 0 38px;width:38px;height:38px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;line-height:1;background:rgba(255,255,255,.1)
+}
+.wel-svc .t{display:flex;flex-direction:column;align-items:flex-start;text-align:right;gap:1px}
+.wel-svc b{font-family:'Montserrat',Arial,sans-serif;font-size:var(--fs-md);font-weight:800;letter-spacing:.4px}
+.wel-svc i{font-style:normal;font-size:var(--fs-xs);font-weight:600;color:rgba(255,255,255,.72)}
+/* the four words the brand guideline puts on its own marketing */
+.wel-values{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 9px;
+  width:100%;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)
+}
+.wel-values span{font-size:var(--fs-xs);font-weight:800;color:var(--accent-2);letter-spacing:.2px}
+.wel-values span + span:before{content:"·";margin-left:9px;color:rgba(255,255,255,.35);font-weight:900}
+@keyframes welFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 
 /* ---------- registration: step indicator ---------- */
 .steps{display:flex;align-items:center;gap:14px;margin-top:16px}
@@ -574,9 +676,34 @@ button,input{font-family:inherit;cursor:none}
 .step.done i{background:rgba(255,255,255,.85);color:var(--blue)}
 .step.done{color:rgba(255,255,255,.9)}
 .step-line{width:54px;height:2px;background:rgba(255,255,255,.22);border-radius:2px}
-.wel-title{font-size:35px;font-weight:900;text-shadow:0 8px 30px rgba(0,0,0,.45)}
+/* the head is a face and a line of speech, side by side, so reacting to
+   the visitor costs no extra height on an already tall screen */
+.wel-head{display:flex;align-items:center;gap:16px;text-align:right;align-self:stretch;justify-content:center}
+.wel-face{
+  width:78px;height:78px;flex:0 0 78px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:42px;line-height:1;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+  animation:floaty 3.6s ease-in-out infinite
+}
+.wel-face b{display:inline-block}
+.wel-head.react .wel-face b{animation:safeerPop .6s cubic-bezier(.22,1.5,.36,1)}
+.wel-say{display:flex;flex-direction:column}
+.wel-title{font-size:35px;font-weight:900;text-shadow:0 8px 30px rgba(0,0,0,.45);transition:color .25s}
+
+/* how far through the two fields they are */
+.wel-bar{
+  width:340px;height:6px;border-radius:999px;margin-top:12px;overflow:hidden;
+  background:rgba(255,255,255,.14)
+}
+.wel-bar i{
+  display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--accent-2),#fff);
+  transition:width .45s cubic-bezier(.3,1,.4,1)
+}
 .wel-title span{color:var(--accent)}
 .wel-sub{font-size:17px;color:var(--muted);font-weight:600;margin-top:6px;text-align:center}
+.wel-sub b{color:#fff;font-weight:800}
 .wel-fields{display:flex;gap:18px;margin-top:18px}
 .field{width:420px;transition:opacity .25s}
 .wel-fields.picked .field:not(.on){opacity:.55}
@@ -587,7 +714,16 @@ button,input{font-family:inherit;cursor:none}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
   transition:border-color .2s,box-shadow .2s,background .2s
 }
-.field.on .box{border-color:var(--accent);background:rgba(0,0,0,.42);box-shadow:0 0 0 5px rgba(255,255,255,.14), inset 0 1px 0 rgba(255,255,255,.2)}
+.field.on .box{
+  border-color:var(--accent);background:rgba(0,0,0,.42);
+  animation:fieldPulse 2.1s ease-in-out infinite
+}
+@keyframes fieldPulse{
+  0%,100%{box-shadow:0 0 0 4px rgba(255,255,255,.10), inset 0 1px 0 rgba(255,255,255,.2)}
+  50%    {box-shadow:0 0 0 9px rgba(255,255,255,.05), inset 0 1px 0 rgba(255,255,255,.2)}
+}
+/* a filled field settles into a calm confirmed state */
+.field.ok .box{background:rgba(0,40,78,.5)}
 .field.ok .box{border-color:rgba(255,255,255,.85)}
 .field .val{flex:1;text-align:right;font-size:24px;font-weight:800;white-space:nowrap;overflow:hidden}
 .field .val.ph{color:rgba(255,255,255,.32);font-weight:600}
@@ -612,7 +748,7 @@ button,input{font-family:inherit;cursor:none}
   transition:transform .1s,background .15s,border-color .15s
 }
 .key:hover{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.6)}
-.key:active{transform:scale(.92)}
+.key:active{transform:scale(.92);background:#fff;color:var(--blue);border-color:#fff}
 .key.wide{min-width:190px}
 .key.del{background:rgba(239,91,91,.2);border-color:rgba(239,91,91,.42)}
 .key.mode{background:rgba(0,91,170,.5);border-color:rgba(90,182,255,.5);font-size:20px;min-width:96px}
@@ -702,7 +838,8 @@ button,input{font-family:inherit;cursor:none}
 }
 
 /* ---------- attract ---------- */
-#stage.narrow #scr-home{justify-content:center;padding:0 16px 26px}
+#stage.narrow #scr-home{justify-content:center;padding:56px 16px 26px}
+#stage.narrow #scr-home .home-badge{top:14px;font-size:11px;padding:6px 14px}
 #stage.narrow .home-grid{flex-direction:column;gap:24px;height:auto;padding:14px 0}
 #stage.narrow .home-brand{
   flex:none;border-left:0;padding-left:0;margin-right:0;
@@ -715,7 +852,8 @@ button,input{font-family:inherit;cursor:none}
 #stage.narrow .fair-badge{font-size:var(--fs-xs);padding:7px 16px;margin-top:10px}
 #stage.narrow .hello{font-size:var(--fs-md);text-align:center}
 #stage.narrow .svc-row{gap:10px;width:100%;perspective:none}
-#stage.narrow .svc{width:auto;flex:1 1 0;height:140px;gap:4px}
+#stage.narrow .svc{width:auto;flex:1 1 0;height:186px;gap:5px}
+#stage.narrow .svc .go{font-size:11px;padding:7px 13px;gap:6px;margin-top:2px}
 #stage.narrow .svc .em{font-size:32px}
 #stage.narrow .svc .nm{font-size:var(--fs-lg)}
 #stage.narrow .svc .sb{font-size:var(--fs-xs)}
@@ -724,7 +862,22 @@ button,input{font-family:inherit;cursor:none}
 #stage.narrow .store svg{width:132px;height:39px}
 
 /* ---------- registration ---------- */
-#stage.narrow .wel-title{font-size:var(--fs-xl)}
+#stage.narrow .wel-grid{flex-direction:column-reverse;gap:16px}
+#stage.narrow .wel-brand{
+  flex:none;padding:16px 0 0 0;border-right:0;border-top:1px solid rgba(255,255,255,.2);
+  gap:12px;align-items:center;text-align:center
+}
+#stage.narrow .wel-brand .logo-sm{font-size:24px}
+#stage.narrow .wel-brand-tag{font-size:var(--fs-xs)}
+#stage.narrow .wel-brand-copy{font-size:var(--fs-sm);line-height:1.65}
+#stage.narrow .wel-svc{width:100%}
+#stage.narrow .wel-values{justify-content:center}
+#stage.narrow .wel-form{padding-left:0;width:100%}
+#stage.narrow .wel-form .field{width:100%}
+#stage.narrow .wel-head{gap:12px}
+#stage.narrow .wel-face{width:54px;height:54px;flex:0 0 54px;font-size:28px}
+#stage.narrow .wel-bar{width:100%}
+#stage.narrow .wel-title{font-size:var(--fs-lg)}
 #stage.narrow .wel-sub{font-size:var(--fs-xs)}
 #stage.narrow .wel-fields{flex-direction:column;gap:10px;width:100%;margin-top:14px}
 #stage.narrow .field{width:100%}
@@ -820,12 +973,22 @@ button,input{font-family:inherit;cursor:none}
 #stage.narrow .ticket-brand{font-size:var(--fs-md)}
 #stage.narrow .ticket-meta{font-size:11px}
 #stage.narrow .ticket-body{padding:14px 10px 18px}
-#stage.narrow .ticket .val{gap:3px;min-height:46px}
-#stage.narrow .flap{min-width:24px;height:44px;line-height:44px;font-size:var(--fs-md);border-radius:6px}
-#stage.narrow .flap.dash{min-width:12px}
-#stage.narrow .ticket .prz{font-size:var(--fs-lg)}
+#stage.narrow .prize-amount{font-size:var(--fs-2xl)}
+#stage.narrow .ticket-foot{font-size:var(--fs-xs)}
+#stage.narrow .thx-sms{font-size:var(--fs-sm);padding:10px 14px}
 #stage.narrow .prize-actions{flex-direction:column;width:100%;gap:10px}
 #stage.narrow .prize-actions .btn{width:100%;font-size:var(--fs-md)}
+
+/* ---------- thanks on a phone ---------- */
+#stage.narrow .thx-wrap{width:100%;padding:18px 14px;margin-top:0}
+#stage.narrow .thx-title{font-size:var(--fs-xl)}
+#stage.narrow .thx-sub{font-size:var(--fs-md)}
+#stage.narrow .thx-ticket{width:100%;margin-top:16px}
+#stage.narrow .thx-ticket .prize-amount{font-size:var(--fs-2xl)}
+#stage.narrow .thx-hint{font-size:var(--fs-sm);margin-top:16px}
+#stage.narrow .thx-actions{flex-direction:column;width:100%;gap:10px;margin-top:18px}
+#stage.narrow .thx-actions .btn{width:100%}
+#stage.narrow .prize-note-shot{font-size:var(--fs-xs);padding:7px 14px}
 
 /* ---------- very small phones ---------- */
 @media (max-width:360px){
@@ -873,15 +1036,19 @@ button,input{font-family:inherit;cursor:none}
   #stage.narrow .logo-xl{font-size:34px}
   #stage.narrow .slogan{font-size:var(--fs-md)}
   #stage.narrow .tagline{font-size:var(--fs-xs)}
-  #stage.narrow .svc{height:104px}
+  #stage.narrow .svc{height:128px;gap:3px}
   #stage.narrow .svc .em{font-size:24px}
   #stage.narrow .svc .nm{font-size:var(--fs-md)}
   #stage.narrow .svc .sb{display:none}
+  #stage.narrow .svc .go{font-size:10px;padding:5px 11px}
   #stage.narrow .cta-main{margin-top:12px;padding:11px 16px;font-size:var(--fs-sm)}
   #stage.narrow .stores{margin-top:8px}
   #stage.narrow .store svg{width:112px;height:33px}
   /* the two fields fit side by side again when the screen is wide and short */
   #stage.narrow .wel-fields{flex-direction:row;gap:10px}
+  /* a phone on its side has no room for the story */
+  #stage.narrow .wel-brand-copy,#stage.narrow .wel-svc{display:none}
+  #stage.narrow .wel-brand{padding-bottom:10px;gap:8px}
   #stage.narrow .wel-title{font-size:var(--fs-md)}
   #stage.narrow .wel-sub,#stage.narrow .wel-note{font-size:11px}
   #stage.narrow .field .box{height:46px}
@@ -910,23 +1077,31 @@ button,input{font-family:inherit;cursor:none}
  <div class="attract" aria-hidden="true">
    <div class="ghost-wheel"></div>
  </div>
+ <div class="fair-badge home-badge">معرض دمشق الدولي 2026</div>
  <div class="home-grid">
   <div class="home-brand stagger">
   <div class="logo logo-xl" data-logo></div>
-  <div class="slogan">حياتك <b>أسهل</b></div>
   <div class="tagline" dir="ltr">The Super App of Syria</div>
-  <div class="fair-badge">معرض دمشق الدولي 2026</div>
+  <div class="slogan">حياتك <b>أسهل</b></div>
   </div>
 
   <div class="home-side stagger">
-  <div class="hello">أهلين وسهلين! 👋 تعا العب واربح كود حسم 🎁</div>
+  <div class="hello">أهلاً وسهلاً 👋 يلا نلعب ونربح كود حسم 🎁</div>
 
   <div class="svc-row">
-    <div class="svc" style="animation-delay:.10s"><div class="em">🍔</div><div class="nm" dir="ltr">Food</div><div class="sb">أكلك لعندك علطول</div></div>
-    <div class="svc" style="animation-delay:.24s"><div class="em">🚕</div><div class="nm" dir="ltr">Taxi</div><div class="sb">وصّلك لوين ما بدك</div></div>
+    <button class="svc" type="button" data-svc="food" style="animation-delay:.10s">
+      <span class="em">🍔</span>
+      <span class="nm" dir="ltr">Food</span>
+      <span class="sb">أسرع توصيل دليفري</span>
+      <span class="go">يلا نبلّش <b>←</b></span>
+    </button>
+    <button class="svc" type="button" data-svc="taxi" style="animation-delay:.24s">
+      <span class="em">🚕</span>
+      <span class="nm" dir="ltr">Taxi</span>
+      <span class="sb">كل خدمات التكسي بين إيديك</span>
+      <span class="go">يلا نبلّش <b>←</b></span>
+    </button>
   </div>
-
-  <button class="btn btn-accent cta-main" id="btnPlay" type="button">🎮 يلا نبلّش واربح كود حسم!</button>
 
   <div class="stores">
     <button class="store" id="btnPlayStore" type="button" aria-label="Google Play">
@@ -961,13 +1136,46 @@ button,input{font-family:inherit;cursor:none}
 
 <!-- ================= REGISTRATION = التسجيل ================= -->
 <section class="screen" id="scr-welcome">
-  <div class="topbar">
-    <div class="logo logo-sm" data-logo></div>
-    <button class="btn btn-ghost btn-back" data-nav="home" type="button">⬅ الرئيسية</button>
-  </div>
+  <!-- no top bar here on purpose: no logo in the corner competing with the
+       one inside the card, and no way out before the details are in -->
   <div class="wel-wrap glass">
-    <div class="wel-title">خلّينا نتعرّف عليك 👋</div>
-    <div class="wel-sub">اكتب اسمك ورقمك بس — وبعدها اختار لعبتك 🎮</div>
+   <div class="wel-grid">
+
+    <!-- who they are signing up with -->
+    <aside class="wel-brand">
+      <div class="logo logo-sm" data-logo></div>
+      <div class="wel-brand-tag" dir="ltr">The Super App of Syria</div>
+      <p class="wel-brand-copy">
+        يلاغو بتجمّع خدماتك بمكان واحد —
+        <b>أكلك وتوصيلتك</b>، من تطبيق واحد.
+      </p>
+
+      <ul class="wel-svc">
+        <li>
+          <span class="e">🍔</span>
+          <span class="t"><b>Food</b><i>أسرع توصيل دليفري</i></span>
+        </li>
+        <li>
+          <span class="e">🚕</span>
+          <span class="t"><b>Taxi</b><i>كل خدمات التكسي بين إيديك</i></span>
+        </li>
+      </ul>
+
+      <div class="wel-values">
+        <span>الأمان</span><span>السرعة</span><span>الرفاهية</span>
+      </div>
+    </aside>
+
+    <!-- and the two things we need from them -->
+    <div class="wel-form">
+    <!-- the head answers back as they type -->
+    <div class="wel-head">
+      <span class="wel-face"><b id="welFace">👋</b></span>
+      <span class="wel-say">
+        <span class="wel-title" id="welTitle">خلّينا نتعرّف عليك</span>
+        <span class="wel-sub" id="welSub">دخّل <b>اسمك</b> و<b>رقم موبايلك</b> ويلا نبلّش 🎮</span>
+      </span>
+    </div>
 
     <!-- which of the two fields the keyboard is pointed at -->
     <div class="steps" id="welSteps">
@@ -975,11 +1183,12 @@ button,input{font-family:inherit;cursor:none}
       <span class="step-line"></span>
       <span class="step" data-step="tel"><i>2</i> الرقم</span>
     </div>
+    <div class="wel-bar"><i id="welBar"></i></div>
 
     <div class="wel-fields">
       <div class="field" id="fldName" data-field="name">
-        <label>👤 شو اسمك؟</label>
-        <div class="box"><span class="val ph" id="valName">اكتب اسمك هون</span><span class="caret"></span></div>
+        <label>👤 اسمك</label>
+        <div class="box"><span class="val ph" id="valName">اكتب اسمك</span><span class="caret"></span></div>
         <div class="err" id="errName"></div>
       </div>
       <div class="field tel" id="fldTel" data-field="tel">
@@ -992,7 +1201,10 @@ button,input{font-family:inherit;cursor:none}
     <div class="kb" id="kbWrap"><div class="kb-rows" id="kbRows"></div></div>
 
     <button class="btn btn-accent wel-go off" id="btnStart" type="button">يلا نبلّش! 🎮</button>
-    <div class="wel-note">🔒 معلوماتك بتنستعمل بس لنبعتلك كود الحسم وعروض يلاغو — وإلك لعبة وحدة بس 🎯 — عدد اللاعبين اليوم: <b id="playersCount">0</b></div>
+    <div class="wel-note">🔒 معلوماتك بتنستعمل بس لنبعتلك كود الحسم وعروض يلاغو — وإلك لعبة وحدة بس 🎯</div>
+    </div>
+
+   </div>
   </div>
 </section>
 
@@ -1002,13 +1214,13 @@ button,input{font-family:inherit;cursor:none}
     <div class="logo logo-sm" data-logo></div>
     <button class="btn btn-ghost btn-back" data-nav="home" type="button">⬅ الرئيسية</button>
   </div>
-  <div class="sec-title" id="gamesTitle">اختار لعبتك 🎯</div>
+  <div class="sec-title" id="gamesTitle">يلا نلعب ونربح كود حسم 🎁</div>
   <div class="one-game">⚠️ إلك لعبة <b>وحدة بس</b> — اختار منيح 🎯</div>
   <div class="player-pill" id="playerPill">👤 <b id="pillName">—</b> <span class="tel" id="pillTel">—</span><button id="btnSwitchPlayer" type="button">🔄 لاعب جديد</button></div>
   <div class="gsel">
     <button class="gcard" data-game="wheel"  style="animation-delay:.05s" type="button"><div class="em">🎡</div><div class="nm">دوّر العجلة</div><div class="sb">كل الخانات بتربح</div></button>
     <button class="gcard" data-game="catch"  style="animation-delay:.12s" type="button"><div class="em">🍕</div><div class="nm">لقّط الطلبات</div><div class="sb">30 ثانية</div></button>
-    <button class="gcard" data-game="quiz"   style="animation-delay:.19s" type="button"><div class="em">❓</div><div class="nm">أسئلة وجوابات</div><div class="sb">4 أسئلة قصيرة</div></button>
+    <button class="gcard" data-game="quiz"   style="animation-delay:.19s" type="button"><div class="em">❓</div><div class="nm">أسئلة وأجوبة</div><div class="sb">4 أسئلة قصيرة</div></button>
     <button class="gcard" data-game="memory" style="animation-delay:.26s" type="button"><div class="em">🃏</div><div class="nm">طابِق الصور</div><div class="sb">لقي كل صورة وخيّها</div></button>
     <button class="gcard" data-game="tap"    style="animation-delay:.33s" type="button"><div class="em">👆</div><div class="nm">دوس بسرعة</div><div class="sb">20 ثانية</div></button>
     <button class="gcard" data-game="maze"   style="animation-delay:.40s" type="button"><div class="em">🏁</div><div class="nm">طلّع من المتاهة</div><div class="sb">اسحب لعند العلم</div></button>
@@ -1059,7 +1271,7 @@ button,input{font-family:inherit;cursor:none}
     <button class="btn btn-ghost btn-back" data-nav="games" type="button">⬅ رجوع</button>
   </div>
   <div class="panel" style="margin-top:0">
-    <div class="gtitle">أسئلة وجوابات ❓</div>
+    <div class="gtitle">أسئلة وأجوبة ❓</div>
 
     <!-- الطريق: سيارة وموتور عم يمشوا وسفير عم يلوّح -->
     <div class="road" aria-hidden="true">
@@ -1156,6 +1368,63 @@ button,input{font-family:inherit;cursor:none}
 </section>
 
 
+<!-- ================= THANKS = شكراً لك ================= -->
+<section class="screen" id="scr-thanks">
+  <div class="thx-wrap glass">
+    <div class="logo logo-sm" data-logo style="margin-bottom:6px"></div>
+    <div class="thx-title" id="thxTitle">شكراً إلك! 🙏</div>
+    <div class="thx-sub">ناطرينك عالتطبيق 💙</div>
+
+    <!-- the same ticket they just won, so the code travels with them -->
+    <div class="ticket thx-ticket" id="thxTicket">
+      <div class="ticket-top">
+        <span class="ticket-brand" dir="ltr">YallaGo!</span>
+        <span class="ticket-meta" id="thxWho">معرض دمشق الدولي 2026</span>
+      </div>
+      <div class="ticket-tear"></div>
+      <div class="ticket-body">
+        <div class="lbl">ربحت</div>
+        <div class="prize-amount" id="thxWhat">حسم 30%</div>
+      </div>
+    </div>
+
+    <div class="thx-sms">
+      📩 رح نبعتلك <b>كود الحسم</b> برسالة SMS على
+      <span class="num" id="thxTel" dir="ltr">09XXXXXXXX</span>
+    </div>
+    <div class="thx-hint">حمّل <b dir="ltr">YallaGo!</b> وجرّب <b dir="ltr">Food</b> و <b dir="ltr">Taxi</b></div>
+    <div class="stores">
+      <button class="store" type="button" aria-label="Google Play">
+        <svg width="192" height="52" viewBox="0 0 192 52" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(8.3,8) scale(0.0704)">
+            <path d="M47 20c-5 5-8 13-8 24v424c0 11 3 19 8 24l1 1 237-237v-6L47 20z" fill="#00A0FF"/>
+            <path d="M363 335l-79-79v-6l79-79 2 1 94 53c27 15 27 40 0 55l-94 53-2 2z" fill="#FFCE00"/>
+            <path d="M365 333l-81-81L47 489c9 9 24 10 40 1l278-157z" fill="#FF3A44"/>
+            <path d="M365 171L87 14c-16-9-31-8-40 1l237 237 81-81z" fill="#00F076"/>
+          </g>
+          <text x="56" y="21" fill="#ffffff" font-family="Montserrat,Arial" font-size="11" font-weight="500">GET IT ON</text>
+          <text x="56" y="40" fill="#ffffff" font-family="Montserrat,Arial" font-size="19" font-weight="800">Google Play</text>
+        </svg>
+      </button>
+      <button class="store" type="button" aria-label="App Store">
+        <svg width="176" height="52" viewBox="0 0 176 52" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(16,8)" fill="#ffffff">
+            <path d="M20.9 18.6c0-4 3.2-5.9 3.3-6-1.8-2.7-4.6-3-5.6-3.1-2.4-0.2-4.4 1.4-5.6 1.4-1.2 0-3.1-1.4-5-1.3-2.6 0-5 1.5-6.3 3.9-2.7 4.7-0.7 11.6 1.9 15.4 1.3 1.9 2.9 4 4.9 3.9 2-0.1 2.7-1.3 5.1-1.3 2.3 0 3 1.3 5 1.2 2.1 0 3.4-1.9 4.7-3.8 1.5-2.2 2.1-4.3 2.1-4.4-0.1 0-4.5-1.7-4.5-6.9z"/>
+            <path d="M17.3 6.2c1-1.3 1.7-3 1.5-4.8-1.5 0.1-3.4 1-4.5 2.3-1 1.1-1.8 2.9-1.6 4.6 1.7 0.1 3.5-0.8 4.6-2.1z"/>
+          </g>
+          <text x="56" y="21" fill="#ffffff" font-family="Montserrat,Arial" font-size="11" font-weight="500">Download on the</text>
+          <text x="56" y="40" fill="#ffffff" font-family="Montserrat,Arial" font-size="19" font-weight="800">App Store</text>
+        </svg>
+      </button>
+    </div>
+
+    <div class="thx-actions">
+      <button class="btn btn-accent" id="btnThxNew" type="button">👤 لاعب جديد</button>
+      <button class="btn btn-ghost" data-nav="home" type="button">🏠 الرئيسية</button>
+    </div>
+  </div>
+</section>
+
 <!-- ================= PRIZE ================= -->
 <section class="screen" id="scr-prize">
   <div class="topbar">
@@ -1164,7 +1433,7 @@ button,input{font-family:inherit;cursor:none}
   </div>
   <div class="prize-wrap glass">
     <div class="prize-title" id="prizeTitle">🎉 مبروووك!</div>
-    <div class="prize-sub" id="prizeSub">ربحت كود حسم من يلاغو 🎁</div>
+    <div class="prize-sub" id="prizeSub">ربحت حسم من يلاغو 🎁</div>
     <div class="prize-mid">
       <!-- a torn-edge travel ticket: stub on top, code on the bottom half -->
       <div class="ticket">
@@ -1174,15 +1443,15 @@ button,input{font-family:inherit;cursor:none}
         </div>
         <div class="ticket-tear"></div>
         <div class="ticket-body">
-          <div class="lbl">كود الحسم</div>
-          <div class="val" id="prizeCode" dir="ltr"></div>
-          <div class="prz" id="prizeWhat">حسم 20%</div>
+          <div class="lbl">ربحت</div>
+          <div class="prize-amount" id="prizeWhat">حسم 20%</div>
+          <div class="ticket-foot">📩 رح يوصلك الكود برسالة SMS</div>
         </div>
       </div>
     </div>
+    <div class="prize-note-shot">منكمّل بعد <b id="prizeCount">3</b></div>
     <div class="prize-actions">
-      <button class="btn btn-accent" id="btnNewPlayer2" type="button">👤 لاعب جديد</button>
-      <button class="btn btn-ghost" data-nav="home" type="button">🏠 الرئيسية</button>
+      <button class="btn btn-ghost" id="btnNewPlayer2" type="button">👤 لاعب جديد</button>
     </div>
     <div class="prize-slogan">يلاغو — حياتك أسهل ✨</div>
     <div class="cooldown-note" id="cooldownNote3"></div>
@@ -1587,7 +1856,7 @@ function neamaWin(){
   for(i=0;i<list.length;i++){
     (function(idx){
       window.setTimeout(function(){
-        neama(list[idx], 'explode', 170 + idx*86, 50 + (idx===1 ? -10 : (idx===2 ? 10 : 0)));
+        neama(list[idx], 'explode', 96 + idx*64, 50 + (idx===1 ? -12 : (idx===2 ? 12 : 0)));
         addSparks(FW*0.5, FH*0.28 + idx*70, 34);
       }, idx*330);
     })(i);
@@ -1727,7 +1996,7 @@ on(muteBtn, 'click', function(ev){
 var SCREENS = {
   home:'scr-home', welcome:'scr-welcome', games:'scr-games', prize:'scr-prize',
   wheel:'scr-wheel', catch:'scr-catch', quiz:'scr-quiz',
-  memory:'scr-memory', tap:'scr-tap', maze:'scr-maze'
+  memory:'scr-memory', tap:'scr-tap', maze:'scr-maze', thanks:'scr-thanks'
 };
 var GAME_KEYS = ['wheel','catch','quiz','memory','tap','maze'];
 var current = 'home';
@@ -1741,7 +2010,7 @@ function markActivity(){ lastActivity = new Date().getTime(); }
 
 function showScreen(key){
   if(stopActive){ try{ stopActive(); }catch(e){} stopActive = null; }
-  if(current === 'prize' && key !== 'prize'){ stopFlaps(); }
+  if(current === 'prize' && key !== 'prize'){ stopPrizeAnims(); }
   var k;
   for(k in SCREENS){
     if(SCREENS.hasOwnProperty(k)){
@@ -1832,10 +2101,92 @@ function openGame(key){
   }
 })();
 
-on($('btnPlay'), 'click', function(ev){
-  ev.stopPropagation();
-  gotoWelcome(true);
-});
+/* Either service card opens the games. Anyone who somehow reaches the
+   attract screen without signing in is sent back to do that first. */
+(function(){
+  var cards = qsa('#scr-home .svc'), i;
+  for(i=0;i<cards.length;i++){
+    (function(card){
+      card.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        audio.good();
+        var r = card.getBoundingClientRect();
+        addSparks(r.left + r.width/2, r.top + r.height/2, 24);
+        if(!player){ gotoWelcome(true); return; }
+        if(cooldownLeft() > 0){
+          neama('⏳ استنى ' + Math.ceil(cooldownLeft()/1000) + ' ثانية', 'zip', 210, 50);
+          paintCooldown();
+          return;
+        }
+        showScreen('games');
+        restartCardAnims('#scr-games .gcard');
+      });
+    })(cards[i]);
+  }
+})();
+
+/* =========================================================
+   THANKS — the last thing a visitor sees.
+   It repeats the code, because the prize screen is easy to leave
+   before anyone has written it down, and it counts itself out so
+   the booth is free for the next person without staff help.
+   ========================================================= */
+var lastCode = '', lastPrize = '';
+
+/* How long the winning code stays on screen before the booth moves on by
+   itself. It can be short because the thank-you screen repeats the same
+   ticket and has no timer at all — nobody can lose their code by being slow. */
+var PRIZE_HOLD = 3;
+var prizeTimer = 0;
+
+function startPrizeHold(){
+  var left = PRIZE_HOLD, el = $('prizeCount');
+  if(el){ el.textContent = String(left); }
+  if(prizeTimer){ window.clearInterval(prizeTimer); }
+  prizeTimer = window.setInterval(function(){
+    left--;
+    if(el){ el.textContent = String(left > 0 ? left : 0); }
+    if(left <= 0){
+      window.clearInterval(prizeTimer); prizeTimer = 0;
+      goThanks();
+    }
+  }, 1000);
+  /* any early exit kills it, or it would fire on whatever screen is up next */
+  stopActive = function(){
+    if(prizeTimer){ window.clearInterval(prizeTimer); prizeTimer = 0; }
+  };
+}
+
+/* The thank-you screen carries no timer on purpose: the visitor decides when
+   they are done reading it. In kiosk mode the 30s idle reset is still the
+   backstop that frees the booth if they just walk off. */
+function goThanks(){
+  var t = $('thxTitle'), w = $('thxWhat'), who = $('thxWho'), tel = $('thxTel');
+  if(t){ t.textContent = 'شكراً إلك' + (player ? ' ' + firstName() : '') + '! 🙏'; }
+  if(tel){ tel.textContent = player ? player.tel : 'رقمك'; }
+  if(w){ w.textContent = lastPrize || ''; }
+  if(who){ who.textContent = player ? player.name : 'معرض دمشق الدولي 2026'; }
+
+  showScreen('thanks');
+
+  var tk = $('thxTicket');
+  if(tk){
+    tk.classList.remove('in');
+    void tk.offsetWidth;
+    tk.classList.add('in');
+  }
+
+  /* a second, lighter shower as the keepsake ticket drops in — the win
+     should still feel like a win on the screen they walk away from */
+  burstConfetti(130);
+  confettiRain(55);
+  addRing(FW*0.5, FH*0.40);
+  addSparks(FW*0.5, FH*0.44, 26);
+  audio.good();
+}
+
+on($('btnThxNew'), 'click', function(ev){ ev.stopPropagation(); gotoWelcome(true); });
+
 on($('btnPlayStore'), 'click', function(ev){
   ev.stopPropagation();
   neama('📲 حمّل يلاغو من Google Play', 'bounce', 210, 50);
@@ -1849,7 +2200,9 @@ on($('btnAppStore'), 'click', function(ev){
 window.setInterval(function(){
   paintCooldown();
   if(!isNarrow && new Date().getTime() - lastActivity > IDLE_MS){
-    if(current !== 'home'){ goHome(); }
+    /* back to sign-in, not the attract screen — that is where the next
+       visitor needs to start */
+    if(current !== 'welcome'){ clearPlayer(); gotoWelcome(true); }
     lastActivity = new Date().getTime();
   }
 }, 500);
@@ -1863,58 +2216,15 @@ function genCode(){
   return 'YALLAGO-' + s;
 }
 
-/* ---------------------------------------------------------
-   The code lands one character at a time on a split-flap board,
-   the way a departure board settles. Every timer is tracked so a
-   visitor who walks away mid-reveal cannot leave one running.
-   --------------------------------------------------------- */
-var FLAP_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-var flapTimers = [];
+/* The visitor never sees the code — it goes out by SMS — so the ticket
+   counts the discount up instead. Timers are tracked so someone who leaves
+   the prize screen early cannot leave one ticking. */
+var prizeAnims = [];
 
-function stopFlaps(){
+function stopPrizeAnims(){
   var i;
-  for(i=0;i<flapTimers.length;i++){ window.clearInterval(flapTimers[i]); window.clearTimeout(flapTimers[i]); }
-  flapTimers.length = 0;
-}
-
-function revealCode(code){
-  var host = $('prizeCode');
-  if(!host){ return; }
-  stopFlaps();
-  host.innerHTML = '';
-
-  var tiles = [], i, ch, el;
-  for(i=0;i<code.length;i++){
-    ch = code.charAt(i);
-    el = document.createElement('span');
-    el.className = 'flap' + (ch === '-' ? ' dash' : '');
-    el.textContent = ch === '-' ? '-' : FLAP_CHARS.charAt(0);
-    host.appendChild(el);
-    if(ch !== '-'){ tiles.push({ el: el, ch: ch }); }
-  }
-
-  /* each tile spins, then locks 110ms after the one before it */
-  for(i=0;i<tiles.length;i++){
-    (function(t, idx){
-      t.el.classList.add('rolling');
-      var spin = window.setInterval(function(){
-        t.el.textContent = FLAP_CHARS.charAt(Math.floor(Math.random() * FLAP_CHARS.length));
-      }, 55);
-      flapTimers.push(spin);
-      var land = window.setTimeout(function(){
-        window.clearInterval(spin);
-        t.el.textContent = t.ch;
-        t.el.classList.remove('rolling');
-        t.el.classList.add('landed');
-        audio.tick();
-        if(idx === tiles.length - 1){
-          addSparks(FW * 0.5, FH * 0.52, 26);
-          audio.good();
-        }
-      }, 520 + idx * 110);
-      flapTimers.push(land);
-    })(tiles[i], i);
-  }
+  for(i=0;i<prizeAnims.length;i++){ window.clearInterval(prizeAnims[i]); window.clearTimeout(prizeAnims[i]); }
+  prizeAnims.length = 0;
 }
 
 /* "حسم 30%" counts up from zero; anything without a number is set as-is */
@@ -1924,21 +2234,23 @@ function revealPrizeText(prizeText){
   var m = String(prizeText).match(/(\d+)/);
   if(!m){ el.textContent = prizeText; return; }
 
-  var target = parseInt(m[1], 10), started = new Date().getTime(), dur = 900;
+  var target = parseInt(m[1], 10), started = new Date().getTime(), dur = 700;
   var tick = window.setInterval(function(){
     var p = (new Date().getTime() - started) / dur;
     if(p >= 1){ p = 1; window.clearInterval(tick); }
     var eased = 1 - Math.pow(1 - p, 3);
     el.textContent = prizeText.replace(m[1], String(Math.round(target * eased)));
   }, 40);
-  flapTimers.push(tick);
+  prizeAnims.push(tick);
   el.textContent = prizeText.replace(m[1], '0');
 }
 
 function awardPrize(prizeText, subText, titleText){
   var code = genCode();
   var fromGame = current;
-  revealCode(code);
+  lastCode = code;
+  lastPrize = prizeText;
+  stopPrizeAnims();
   revealPrizeText(prizeText);
   $('prizeSub').textContent = subText ? subText : 'ربحت كود حسم من يلاغو 🎁';
   $('prizeTitle').textContent = titleText ? titleText : ('🎉 مبروووك' + (player ? ' ' + firstName() : '') + '!');
@@ -1958,6 +2270,7 @@ function awardPrize(prizeText, subText, titleText){
   addRing(FW*0.5, FH*0.42);
   neamaWin();
   audio.win();
+  startPrizeHold();
 }
 
 /* =========================================================
@@ -3019,10 +3332,6 @@ function savePlayers(){
     window.localStorage.setItem('yg_players_total', String(playersTotal));
   }catch(e){}
 }
-function paintPlayersCount(){
-  var el = $('playersCount');
-  if(el){ el.textContent = String(playersTotal); }
-}
 function firstName(){
   if(!player){ return ''; }
   var parts = player.name.split(' ');
@@ -3038,8 +3347,16 @@ function paintPlayerPill(){
     n.textContent = player ? player.name : '—';
     t.textContent = player ? player.tel : '—';
   }
+  var hello = qsa('#scr-home .hello')[0];
+  if(hello){
+    hello.innerHTML = player
+      ? ('أهلاً وسهلاً <b>' + firstName() + '</b> 👋 اختار خدمة ويلا نلعب 🎁')
+      : 'أهلاً وسهلاً 👋 يلا نلعب ونربح كود حسم 🎁';
+  }
   if(h){
-    h.textContent = player ? ('أهلين ' + firstName() + ' — اختار لعبتك 🎯') : 'اختار لعبتك 🎯';
+    h.textContent = player
+      ? ('أهلاً وسهلاً ' + firstName() + ' 👋 يلا نلعب ونربح كود حسم 🎁')
+      : 'يلا نلعب ونربح كود حسم 🎁';
   }
 }
 function logPlay(gameKey, code, prizeText){
@@ -3066,6 +3383,58 @@ function nameOk(s){
 }
 
 /* ---- field painting ---- */
+/* first word of whatever they have typed so far */
+function draftFirstName(){
+  var p = String(draft.name).replace(/\s+/g, ' ').trim().split(' ');
+  return p[0] || '';
+}
+
+/* The head answers as the two fields fill up. This is the whole point of the
+   screen feeling attended to rather than like a form: it says their name back
+   to them the moment they finish typing it. */
+var welMood = '';
+function paintWelcome(){
+  var head = qsa('.wel-head')[0];
+  var fEl = $('welFace'), tEl = $('welTitle'), sEl = $('welSub'), bar = $('welBar');
+  if(!fEl || !tEl || !sEl){ return; }
+
+  var okN = nameOk(draft.name), okT = telOk(draft.tel);
+  var mood, face, title, sub;
+
+  if(okN && okT){
+    mood = 'ready'; face = '🎉';
+    title = 'تمام ' + draftFirstName() + '!';
+    sub = 'كبس <b>يلا نبلّش</b> وخود كود الحسم 🎁';
+  } else if(okN){
+    mood = 'named'; face = '😊';
+    title = 'أهلاً ' + draftFirstName() + '!';
+    sub = 'ضلّ <b>رقم موبايلك</b> وبنكون جاهزين 📱';
+  } else if(String(draft.name).trim()){
+    mood = 'typing'; face = '✍️';
+    title = 'عم نسمعك…';
+    sub = 'كمّل <b>اسمك</b>';
+  } else {
+    mood = 'idle'; face = '👋';
+    title = 'خلّينا نتعرّف عليك';
+    sub = 'دخّل <b>اسمك</b> و<b>رقم موبايلك</b> ويلا نبلّش 🎮';
+  }
+
+  tEl.textContent = title;
+  sEl.innerHTML = sub;
+  if(bar){ bar.style.width = (((okN ? 1 : 0) + (okT ? 1 : 0)) / 2 * 100) + '%'; }
+
+  /* only bounce the face when the mood actually changes */
+  if(mood !== welMood){
+    welMood = mood;
+    fEl.textContent = face;
+    if(head){
+      head.classList.remove('react');
+      void head.offsetWidth;
+      head.classList.add('react');
+    }
+  }
+}
+
 function paintSteps(){
   var list = qsa('#welSteps .step'), i, el, key;
   for(i=0;i<list.length;i++){
@@ -3085,7 +3454,7 @@ function paintFields(){
   if(!vn || !vt){ return; }
 
   if(draft.name){ vn.textContent = draft.name; vn.classList.remove('ph'); }
-  else { vn.textContent = 'اكتب اسمك هون'; vn.classList.add('ph'); }
+  else { vn.textContent = 'اكتب اسمك'; vn.classList.add('ph'); }
 
   if(draft.tel){ vt.textContent = draft.tel; vt.classList.remove('ph'); }
   else { vt.textContent = '09XXXXXXXX'; vt.classList.add('ph'); }
@@ -3097,6 +3466,7 @@ function paintFields(){
   if(telOk(draft.tel)){ ft.classList.add('ok'); } else { ft.classList.remove('ok'); }
 
   paintSteps();
+  paintWelcome();
 
   var go = $('btnStart');
   if(go){
@@ -3113,7 +3483,7 @@ function formOk(){
 /* ---- on-screen keyboard ---- */
 function kbInsert(ch){
   if(focusField === 'name'){
-    if(draft.name.length < 24){ draft.name += ch; }
+    if(draft.name.length < 40){ draft.name += ch; }
   } else {
     if(draft.tel.length < 14){ draft.tel += ch; }
   }
@@ -3198,9 +3568,9 @@ function gotoWelcome(reset){
   if(et){ et.textContent = ''; }
   kbMode = 'ar';
   focusField = 'name';
+  welMood = '';
   paintFields();
   renderKB();
-  paintPlayersCount();
   showScreen('welcome');
 }
 
@@ -3211,7 +3581,7 @@ function tryStart(){
   if(!okN || !okT){
     setFocus(!okN ? 'name' : 'tel');
     audio.bad();
-    neama('🙏 كمّل معلوماتك', 'zip', 200, 50);
+    neama(!okN ? '🙏 اكتب اسمك' : '🙏 كمّل رقم موبايلك', 'zip', 200, 50);
     return;
   }
   player = {
@@ -3224,14 +3594,15 @@ function tryStart(){
   playerIdx = players.length - 1;
   playersTotal++;
   savePlayers();
-  paintPlayersCount();
   paintPlayerPill();
   audio.good();
   addSparks(FW*0.5, FH*0.42, 34);
   neama('أهلين ' + firstName() + '! 👋', 'explode', 190, 50);
   window.setTimeout(function(){
-    showScreen('games');
-    restartCardAnims('#scr-games .gcard');
+    /* the attract screen is the hub: from there they press Food or Taxi
+       and that is what opens the game picker */
+    showScreen('home');
+    restartCardAnims('#scr-home .svc');
   }, 520);
 }
 
@@ -3279,9 +3650,10 @@ drawWheel();
 paintCooldown();
 paintFields();
 renderKB();
-paintPlayersCount();
 paintPlayerPill();
-showScreen('home');
+/* the booth opens on the sign-in screen: names and numbers come first,
+   then the games. The attract screen is still there behind the back button. */
+gotoWelcome(true);
 
 })();
 </script>
