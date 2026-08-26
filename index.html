@@ -670,6 +670,229 @@ button,input{font-family:inherit;cursor:none}
 }
 .cooldown-note{margin-top:14px;font-size:17px;font-weight:700;color:var(--accent);min-height:22px}
 .hidden{display:none !important}
+
+/* =========================================================
+   NARROW SCREENS — phones and portrait tablets (< 1024px)
+   The stage is the viewport at scale 1 here, so these are real
+   pixels, not scaled ones. Everything folds into one column and
+   each screen scrolls on its own; a 390x844 phone cannot hold a
+   form and a keyboard side by side any other way.
+   Kept last in the sheet so it wins over the .tall rules.
+   ========================================================= */
+#stage.narrow .screen{
+  justify-content:flex-start;
+  padding:0 14px 26px;
+  overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch
+}
+/* the bar has to stay put while the screen under it scrolls */
+#stage.narrow .topbar{
+  position:sticky;top:0;left:auto;right:auto;
+  width:100%;padding:12px 2px 10px;margin-bottom:6px;
+  background:linear-gradient(180deg,rgba(0,54,99,.94) 60%,rgba(0,54,99,0));
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)
+}
+#stage.narrow .logo-sm{font-size:22px}
+#stage.narrow .btn-back{padding:9px 16px;font-size:var(--fs-xs)}
+#stage.narrow #muteBtn{width:46px;height:46px;font-size:20px;bottom:12px;left:12px}
+#stage.narrow #glow,#stage.narrow #glowDot,#stage.narrow #torch{display:none}
+#stage.narrow .attract{display:none}
+#stage.narrow .panel,#stage.narrow .wel-wrap,#stage.narrow .prize-wrap{
+  margin-top:0 !important;width:100%;padding:16px 12px
+}
+
+/* ---------- attract ---------- */
+#stage.narrow #scr-home{justify-content:center;padding:0 16px 26px}
+#stage.narrow .home-grid{flex-direction:column;gap:24px;height:auto;padding:14px 0}
+#stage.narrow .home-brand{
+  flex:none;border-left:0;padding-left:0;margin-right:0;
+  border-bottom:3px solid var(--accent);padding-bottom:16px;width:100%
+}
+#stage.narrow .home-side{width:100%}
+#stage.narrow .logo-xl{font-size:44px}
+#stage.narrow .slogan{font-size:var(--fs-2xl)}
+#stage.narrow .tagline{font-size:var(--fs-md);letter-spacing:.3px}
+#stage.narrow .fair-badge{font-size:var(--fs-xs);padding:7px 16px;margin-top:10px}
+#stage.narrow .hello{font-size:var(--fs-md);text-align:center}
+#stage.narrow .svc-row{gap:10px;width:100%;perspective:none}
+#stage.narrow .svc{width:auto;flex:1 1 0;height:140px;gap:4px}
+#stage.narrow .svc .em{font-size:32px}
+#stage.narrow .svc .nm{font-size:var(--fs-lg)}
+#stage.narrow .svc .sb{font-size:var(--fs-xs)}
+#stage.narrow .cta-main{width:100%;font-size:var(--fs-md);padding:15px 18px;margin-top:20px}
+#stage.narrow .stores{gap:8px;margin-top:14px}
+#stage.narrow .store svg{width:132px;height:39px}
+
+/* ---------- registration ---------- */
+#stage.narrow .wel-title{font-size:var(--fs-xl)}
+#stage.narrow .wel-sub{font-size:var(--fs-xs)}
+#stage.narrow .wel-fields{flex-direction:column;gap:10px;width:100%;margin-top:14px}
+#stage.narrow .field{width:100%}
+#stage.narrow .field .box{height:56px}
+#stage.narrow .steps{gap:8px;margin-top:12px}
+#stage.narrow .step{font-size:var(--fs-xs);padding:6px 12px 6px 6px}
+#stage.narrow .step-line{width:22px}
+#stage.narrow .wel-note{font-size:11px;line-height:1.6;text-align:center}
+#stage.narrow .wel-go{width:100%;font-size:var(--fs-md);padding:14px 18px}
+/* eleven Arabic keys have to share one phone width */
+#stage.narrow .kb{width:100%;padding:8px 6px}
+#stage.narrow .kb-rows{gap:6px;width:100%}
+#stage.narrow .kb-row{gap:4px;width:100%}
+#stage.narrow .key{min-width:0;flex:1 1 0;height:44px;font-size:var(--fs-sm);padding:0 2px}
+#stage.narrow .key.wide{flex:2.6 1 0}
+#stage.narrow .key.mode{flex:1.7 1 0;font-size:11px;min-width:0}
+#stage.narrow .kb.num .key{min-width:0;height:52px;font-size:var(--fs-lg)}
+#stage.narrow .kb.num .key.mode{min-width:0;font-size:var(--fs-xs)}
+
+/* ---------- game picker ---------- */
+#stage.narrow .sec-title{font-size:var(--fs-xl)}
+#stage.narrow .sec-sub{font-size:var(--fs-xs)}
+#stage.narrow .one-game{font-size:var(--fs-xs);padding:8px 14px;margin-top:10px}
+#stage.narrow .player-pill{font-size:var(--fs-xs);flex-wrap:wrap;justify-content:center}
+#stage.narrow .gsel{grid-template-columns:repeat(2,1fr);gap:10px;width:100%;margin-top:18px;perspective:none}
+#stage.narrow .gcard{height:132px;gap:4px}
+#stage.narrow .gcard .em{font-size:32px}
+#stage.narrow .gcard .nm{font-size:var(--fs-md)}
+#stage.narrow .gcard .sb{font-size:11px}
+
+/* ---------- shared game chrome ---------- */
+#stage.narrow .gtitle{font-size:var(--fs-xl)}
+#stage.narrow .ghint{font-size:var(--fs-xs);text-align:center}
+#stage.narrow .hud{flex-wrap:wrap;justify-content:center;gap:8px}
+#stage.narrow .pill{font-size:var(--fs-xs);padding:6px 13px}
+
+/* ---------- wheel ---------- */
+#stage.narrow .wheel-holder{width:auto;height:auto}
+#stage.narrow .wheel-hub{width:64px;height:64px;font-size:22px}
+#stage.narrow .spin-btn{width:100%;font-size:var(--fs-md);padding:14px 18px}
+
+/* ---------- catch and tap ---------- */
+#stage.narrow .arena{width:100%;height:56vh;min-height:280px;max-height:420px}
+#stage.narrow .faller{font-size:34px}
+#stage.narrow .basket{font-size:54px}
+#stage.narrow .taptarget{width:86px;height:86px;font-size:28px}
+
+/* ---------- quiz ---------- */
+#stage.narrow #scr-quiz{justify-content:flex-start;padding-top:0}
+#stage.narrow .road,#stage.narrow .qbar,#stage.narrow .qrow{width:100%}
+#stage.narrow .road{height:46px}
+#stage.narrow .road .rider{font-size:24px}
+#stage.narrow .waver{font-size:20px}
+#stage.narrow .qrow{flex-direction:column;gap:12px}
+/* the ambassador goes above the question and turns sideways */
+#stage.narrow .safeer{
+  width:100%;flex:none;flex-direction:row;align-items:center;justify-content:center;
+  gap:10px;padding-top:0
+}
+#stage.narrow .safeer .face{font-size:42px}
+#stage.narrow .safeer .bubble{font-size:var(--fs-xs);padding:9px 12px}
+#stage.narrow .safeer .bubble:after{display:none}
+#stage.narrow .qbox{width:100%;padding:14px 12px}
+#stage.narrow .qtext{font-size:var(--fs-md)}
+#stage.narrow .qchoices{grid-template-columns:1fr !important;gap:10px}
+#stage.narrow .qc{font-size:var(--fs-md);padding:15px 12px}
+#stage.narrow .qinput{width:100%;height:54px}
+#stage.narrow .qinput .val{font-size:var(--fs-md)}
+#stage.narrow .qgo{width:100%}
+#stage.narrow .svcmini{flex-direction:column;gap:10px}
+#stage.narrow .svcmini .n{font-size:var(--fs-md)}
+#stage.narrow .svcmini ul{font-size:var(--fs-xs)}
+
+/* ---------- memory ---------- */
+#stage.narrow .mgrid{grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+#stage.narrow .mcard{width:auto;height:auto;aspect-ratio:1/1}
+#stage.narrow .mback{font-size:30px}
+#stage.narrow .mfront .mark{width:42px;height:14px}
+#stage.narrow .mfront .mark:before{width:35px;height:14px}
+#stage.narrow .mfront .mark:after{width:7px;height:7px}
+
+/* ---------- maze ---------- */
+#stage.narrow .maze-row{flex-direction:column;gap:12px;align-items:center}
+#stage.narrow .maze-side{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px}
+#stage.narrow .maze-side .hud{margin-bottom:0 !important}
+#stage.narrow .maze-tip{font-size:var(--fs-xs);width:100%}
+
+/* ---------- prize ---------- */
+#stage.narrow .prize-title{font-size:var(--fs-xl)}
+#stage.narrow .prize-sub{font-size:var(--fs-sm)}
+#stage.narrow .ticket{width:100%;--notch:16px}
+#stage.narrow .ticket-top{padding:11px 18px}
+#stage.narrow .ticket-brand{font-size:var(--fs-md)}
+#stage.narrow .ticket-meta{font-size:11px}
+#stage.narrow .ticket-body{padding:14px 10px 18px}
+#stage.narrow .ticket .val{gap:3px;min-height:46px}
+#stage.narrow .flap{min-width:24px;height:44px;line-height:44px;font-size:var(--fs-md);border-radius:6px}
+#stage.narrow .flap.dash{min-width:12px}
+#stage.narrow .ticket .prz{font-size:var(--fs-lg)}
+#stage.narrow .prize-actions{flex-direction:column;width:100%;gap:10px}
+#stage.narrow .prize-actions .btn{width:100%;font-size:var(--fs-md)}
+
+/* ---------- very small phones ---------- */
+@media (max-width:360px){
+  #stage.narrow .logo-xl{font-size:38px}
+  #stage.narrow .key{height:40px;font-size:var(--fs-xs)}
+  #stage.narrow .svc{height:126px}
+  #stage.narrow .gcard{height:118px}
+}
+
+/* ---------- narrow: fixes found on real device viewports ---------- */
+/* the mute button floats over the bottom of the scroll, so leave it room */
+#stage.narrow .screen{padding-bottom:74px}
+/* the celebration toast is sized for a 1280px stage; on a phone it covered
+   the very code the visitor came for */
+#stage.narrow .neama{
+  white-space:normal;text-align:center;max-width:88vw;
+  padding:8px 16px;line-height:1.35
+}
+#stage.narrow .neama.explode{font-size:var(--fs-xl)}
+#stage.narrow .neama.bounce{font-size:var(--fs-lg)}
+#stage.narrow .neama.zip{font-size:var(--fs-lg)}
+
+/* ---------- short viewports: a phone held sideways ----------
+   844x390 has width to spare and almost no height, so the chrome
+   compacts and the game grid goes back to three across. */
+@media (max-height:520px){
+  #stage.narrow .topbar{padding:7px 2px 5px;margin-bottom:2px}
+  #stage.narrow .logo-sm{font-size:18px}
+  #stage.narrow .panel,#stage.narrow .wel-wrap,#stage.narrow .prize-wrap{padding:10px}
+  #stage.narrow .sec-title{font-size:var(--fs-md)}
+  #stage.narrow .sec-sub,#stage.narrow .one-game{font-size:11px;padding:5px 12px;margin-top:6px}
+  #stage.narrow .player-pill{margin-top:6px}
+  #stage.narrow .gsel{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  #stage.narrow .gcard{height:104px}
+  #stage.narrow .gcard .em{font-size:26px}
+  #stage.narrow .gcard .nm{font-size:var(--fs-sm)}
+  #stage.narrow .gcard .sb{display:none}
+  #stage.narrow .gtitle{font-size:var(--fs-md)}
+  #stage.narrow .ghint{font-size:11px}
+  #stage.narrow .home-grid{flex-direction:row;align-items:center;gap:18px;padding:6px 0}
+  #stage.narrow .home-brand{
+    width:auto;flex:0 0 44%;border-bottom:0;border-left:3px solid var(--accent);
+    padding-left:14px;padding-bottom:0
+  }
+  #stage.narrow .logo-xl{font-size:34px}
+  #stage.narrow .slogan{font-size:var(--fs-md)}
+  #stage.narrow .tagline{font-size:var(--fs-xs)}
+  #stage.narrow .svc{height:104px}
+  #stage.narrow .svc .em{font-size:24px}
+  #stage.narrow .svc .nm{font-size:var(--fs-md)}
+  #stage.narrow .svc .sb{display:none}
+  #stage.narrow .cta-main{margin-top:12px;padding:11px 16px;font-size:var(--fs-sm)}
+  #stage.narrow .stores{margin-top:8px}
+  #stage.narrow .store svg{width:112px;height:33px}
+  /* the two fields fit side by side again when the screen is wide and short */
+  #stage.narrow .wel-fields{flex-direction:row;gap:10px}
+  #stage.narrow .wel-title{font-size:var(--fs-md)}
+  #stage.narrow .wel-sub,#stage.narrow .wel-note{font-size:11px}
+  #stage.narrow .field .box{height:46px}
+  #stage.narrow .key{height:36px;font-size:var(--fs-xs)}
+  #stage.narrow .kb.num .key{height:40px;font-size:var(--fs-md)}
+  #stage.narrow .arena{height:190px;min-height:0}
+  #stage.narrow .qrow{flex-direction:row;align-items:flex-start}
+  #stage.narrow .safeer{width:120px;flex:0 0 120px;flex-direction:column}
+  #stage.narrow .qchoices{grid-template-columns:1fr 1fr !important}
+  #stage.narrow .road{height:34px}
+}
 </style>
 </head>
 <body>
@@ -1000,7 +1223,9 @@ function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
    no button can end up off the glass.
    ========================================================= */
 var DESIGN_W = 1280, DESIGN_H = 800;
-var WHEEL_PX = 440, MAZE_PX = 500;      /* CSS size of the two game canvases */
+var NARROW_AT = 1024;                   /* below this the layout reflows instead of shrinking */
+var WHEEL_PX = 440, MAZE_PX = 500;      /* CSS size of the two game canvases, recomputed per mode */
+var isNarrow = false;
 var stage = $('stage');
 var STAGE_SCALE = 1;
 
@@ -1016,6 +1241,27 @@ function viewportSize(){
 
 function fitStage(){
   var v = viewportSize();
+  isNarrow = v.w < NARROW_AT;
+
+  if(isNarrow){
+    /* phones and portrait tablets: no scaling at all. The stage is the
+       viewport, everything renders at its real size, and the .narrow
+       stylesheet reflows each screen into one column. Screens scroll
+       internally, which is the only way a 390x844 phone can hold a
+       keyboard and a form at once. */
+    STAGE_SCALE = 1;
+    stage.style.width = v.w + 'px';
+    stage.style.height = v.h + 'px';
+    stage.style.transform = 'none';
+    stage.classList.add('narrow');
+    stage.classList.remove('tall');
+    resizeGameCanvases();
+    return;
+  }
+
+  stage.classList.remove('narrow');
+  stage.style.width = DESIGN_W + 'px';
+
   var sc, stageH;
 
   /* Fit the width first and see how much height that buys us. On a portrait
@@ -1067,7 +1313,22 @@ function crispCanvas(cv, cssW, cssH){
   return true;
 }
 var stageReady = false;          /* flipped on in section 8, BOOT */
+
+/* the wheel and the maze are square canvases with hard-coded sizes; on a
+   phone they have to come down to whatever the column can hold */
+function sizeGameCanvases(){
+  if(isNarrow){
+    var room = (stage.clientWidth || 360) - 36;
+    WHEEL_PX = Math.max(200, Math.min(330, room));
+    MAZE_PX  = Math.max(220, Math.min(360, room));
+  } else {
+    WHEEL_PX = 440;
+    MAZE_PX  = 500;
+  }
+}
+
 function resizeGameCanvases(){
+  sizeGameCanvases();
   var wheelChanged = crispCanvas($('wheelCv'), WHEEL_PX, WHEEL_PX);
   var mazeChanged  = crispCanvas($('mazeCv'), MAZE_PX, MAZE_PX);
   if(!stageReady){ return; }      /* boot repaints both itself */
@@ -1101,6 +1362,7 @@ sizeFx();
 
 var ambient = [], trail = [], rings = [], sparks = [], confetti = [];
 var AMBIENT_N = 78;
+if(isNarrow){ AMBIENT_N = 26; }   /* a phone should not paint 78 of these every frame */
 
 function makeAmbient(){
   ambient.length = 0;
@@ -1586,7 +1848,7 @@ on($('btnAppStore'), 'click', function(ev){
 /* housekeeping tick: idle reset + cooldown label */
 window.setInterval(function(){
   paintCooldown();
-  if(new Date().getTime() - lastActivity > IDLE_MS){
+  if(!isNarrow && new Date().getTime() - lastActivity > IDLE_MS){
     if(current !== 'home'){ goHome(); }
     lastActivity = new Date().getTime();
   }
